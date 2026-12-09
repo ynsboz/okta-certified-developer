@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="__BUILD_INFO__">
+<title>Okta Certified Developer study tracker</title>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+
+<main id="unsupported" class="wrap narrow" hidden>
+  <h1>Open this file in Chrome or Edge</h1>
+  <p>The tracker saves your progress to a SQLite file on your disk. Only Chromium-based browsers such as Chrome and Edge let a web page do that. Safari and Firefox don't.</p>
+  <p>In Finder, right-click <code>okta-study-tracker.html</code> and choose <strong>Open With &gt; Google Chrome</strong>.</p>
+</main>
+
+<main id="start" class="wrap narrow" hidden>
+  <h1>Okta Certified Developer study tracker</h1>
+  <p>Your progress is saved in a SQLite file on your Mac. A good place for it is next to this HTML file, as <code>okta-study-progress.sqlite</code>.</p>
+  <div id="start-actions" class="button-row"></div>
+  <p id="start-error" class="error" role="alert" hidden></p>
+  <details class="start-help">
+    <summary>How saving works</summary>
+    <ul>
+      <li>Chrome asks for permission to edit the file. Choose <strong>Allow</strong>, or <strong>Allow on every visit</strong> if Chrome offers it.</li>
+      <li>Every change is saved to the file straight away. There's no server, and nothing leaves your Mac.</li>
+      <li>The tracker remembers the file, so next time you can click <strong>Continue</strong>.</li>
+      <li>Keep the tracker open in one tab only. Two tabs would overwrite each other's changes.</li>
+    </ul>
+  </details>
+</main>
+
+<div id="app" hidden>
+  <header class="app-header">
+    <div class="wrap">
+      <div class="title-row">
+        <h1>Okta Certified Developer study tracker</h1>
+        <div class="file-row">
+          <span class="file-chip"><span class="muted">File:</span> <span id="file-name"></span></span>
+          <span id="save-status" class="save-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="settings">
+        <label>Start date <input type="date" id="set-start"></label>
+        <label>Target exam date <input type="date" id="set-target"></label>
+        <label>Exam booked on <input type="date" id="set-booked"></label>
+        <label>Result <input type="text" id="set-result" placeholder="Pass or fail"></label>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" id="tabbtn-plan" data-tab="plan" aria-controls="tab-plan" aria-selected="true">Plan</button>
+        <button type="button" role="tab" id="tabbtn-topics" data-tab="topics" aria-controls="tab-topics" aria-selected="false">Topic tracker</button>
+        <button type="button" role="tab" id="tabbtn-logs" data-tab="logs" aria-controls="tab-logs" aria-selected="false">Logs</button>
+        <button type="button" role="tab" id="tabbtn-checklists" data-tab="checklists" aria-controls="tab-checklists" aria-selected="false">Exam checklists</button>
+        <button type="button" role="tab" id="tabbtn-help" data-tab="help" aria-controls="tab-help" aria-selected="false">Help</button>
+        <span class="tab-spacer"></span>
+        <button type="button" id="export-md" class="small">Export Markdown</button>
+        <button type="button" id="download-db" class="small">Download a database copy</button>
+        <button type="button" id="switch-file" class="small">Switch file</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div id="permission-banner" class="banner error" role="alert" hidden>
+      <span id="permission-text"></span>
+      <button type="button" id="permission-allow">Allow saving</button>
+      <button type="button" id="permission-download" class="small">Download a database copy</button>
+    </div>
+    <div id="order-banner" class="banner warn" hidden>
+      <span>Some sessions in this file are out of number order, probably from an edit made outside the tracker.</span>
+      <button type="button" id="order-fix">Put them back in order</button>
+    </div>
+
+    <section id="tab-plan" role="tabpanel" aria-labelledby="tabbtn-plan">
+      <div id="summary" class="summary"></div>
+      <div id="overdue" class="banner warn" hidden></div>
+      <div class="plan-tools">
+        <p class="muted">To move a session, drag it by its handle (⠿) onto another week, or use its Earlier and Later buttons. Sessions stay in number order, so a move can bring neighboring sessions along.</p>
+        <div class="button-row">
+          <button type="button" id="expand-all" class="small">Expand all weeks</button>
+          <button type="button" id="collapse-all" class="small">Collapse all weeks</button>
+        </div>
+      </div>
+      <div id="weeks"></div>
+    </section>
+
+    <section id="tab-topics" role="tabpanel" aria-labelledby="tabbtn-topics" hidden>
+      <h2>Topic tracker</h2>
+      <p>Rate each topic: <strong>1</strong> = can't explain it, <strong>2</strong> = can explain it, <strong>3</strong> = can explain it and do it in your org. Click a rating again to clear it. Click a session number to jump to it in the plan.</p>
+      <div id="topics"></div>
+    </section>
+
+    <section id="tab-logs" role="tabpanel" aria-labelledby="tabbtn-logs" hidden>
+      <h2>Logs</h2>
+      <p class="muted">Each field saves when you click or tab out of it.</p>
+      <div id="logs"></div>
+    </section>
+
+    <section id="tab-checklists" role="tabpanel" aria-labelledby="tabbtn-checklists" hidden>
+      <h2>Exam checklists</h2>
+      <div id="checklists"></div>
+    </section>
+
+    <section id="tab-help" role="tabpanel" aria-labelledby="tabbtn-help" hidden>
+      <h2>How the tracker works</h2>
+      <ul>
+        <li>The plan is 150 one-hour sessions (H001 to H150) plus one review hour each week. Each week holds 6 sessions.</li>
+        <li>Tick a session when it's done. A deliverable only counts once it works.</li>
+        <li><strong>Behind?</strong> Click <strong>Move unfinished to week N</strong> on the week. When past weeks still have unfinished sessions, a banner offers to move them all into this week.</li>
+        <li><strong>Ahead?</strong> Click <strong>Pull in the next session</strong> on this week.</li>
+        <li>You can also drag a session by its handle (⠿) onto any week, or use its <strong>Earlier week</strong> and <strong>Later week</strong> buttons. Sessions always stay in number order, so a move also brings along any sessions that would otherwise end up out of order.</li>
+        <li>Your pace compares the hours you've finished with 6 hours a week from your start date. The weekly review hour isn't counted.</li>
+        <li>Every change is saved to your SQLite file as you go. <strong>Export Markdown</strong> gives you a readable copy, and <strong>Download a database copy</strong> gives you a backup.</li>
+        <li>If you fall more than a week behind, move your target exam date instead of skipping sessions.</li>
+        <li>Keep the tracker open in one tab only. Two tabs would overwrite each other's changes.</li>
+      </ul>
+      <h3>Each session</h3>
+      <div id="help-routine"></div>
+      <h3>Conventions</h3>
+      <div id="help-conventions"></div>
+      <h3>Exam facts</h3>
+      <div id="help-exam"></div>
+      <h3>Resources by phase</h3>
+      <div id="help-resources"></div>
+    </section>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script type="application/json" id="seed-data">__SEED_JSON__</script>
+<script type="application/octet-stream" id="sqljs-wasm">__SQLJS_WASM_BASE64__</script>
+<script>
+/*
+sql.js 1.17.0 (https://github.com/sql-js/sql.js), included unmodified.
+__SQLJS_LICENSE__
+*/
+/*__SQLJS__*/
+</script>
+<script>
+/*__CORE__*/
+</script>
+<script>
+/*__APP__*/
+</script>
+</body>
+</html>

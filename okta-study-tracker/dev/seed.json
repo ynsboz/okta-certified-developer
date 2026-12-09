@@ -1,0 +1,1758 @@
+{
+  "source": "okta-developer-study-checklist.md",
+  "phases": [
+    {
+      "id": 0,
+      "name": "Tech foundations",
+      "rangeLabel": "H001–H036",
+      "intro": "Resources: [MDN HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP), [javascript.info](https://javascript.info/), [Pro Git](https://git-scm.com/book/en/v2), [Node.js Learn](https://nodejs.org/en/learn), [Express](https://expressjs.com/), [Netlify docs](https://docs.netlify.com/), [Postman Learning Center](https://learning.postman.com/). Postman Echo (`https://postman-echo.com`) is a free test API you can call from Postman."
+    },
+    {
+      "id": 1,
+      "name": "Identity fundamentals",
+      "rangeLabel": "H037–H054",
+      "intro": "Resources: [OAuth 2.0 and OpenID Connect (in plain English)](https://www.youtube.com/watch?v=996OiexHze0), [An Illustrated Guide to OAuth and OpenID Connect](https://developer.okta.com/blog/2019/10/21/illustrated-guide-to-oauth-and-oidc), [OAuth grant types](https://oauth.net/2/grant-types/), [OAuth 2.0 Playground](https://www.oauth.com/playground/), [JWT.io introduction](https://www.jwt.io/introduction), [What are SAML, OAuth, and OIDC?](https://www.okta.com/identity-101/saml-vs-oauth/)"
+    },
+    {
+      "id": 2,
+      "name": "Okta as an administrator",
+      "rangeLabel": "H055–H072",
+      "intro": "Resources: [Okta Integrator Free Plan](https://developer.okta.com/docs/reference/org-defaults/), [OIDC Debugger](https://oidcdebugger.com/), [Okta Developer Series](https://learning.okta.com/page/development-series-i-okta)"
+    },
+    {
+      "id": 3,
+      "name": "Okta APIs in Postman",
+      "rangeLabel": "H073–H102",
+      "intro": "Resources: [Okta Postman collections](https://www.postman.com/okta-eng/okta-public-api-collections/overview), [Implement OAuth for Okta](https://developer.okta.com/docs/guides/implement-oauth-for-okta/main/). The Authentication API in H091–H092 comes from Classic Engine, but Identity Engine still supports it ([Okta Help](https://help.okta.com/oie/en-us/Content/Topics/identity-engine-upgrade/self-service/custom-sign-in-page.htm))."
+    },
+    {
+      "id": 4,
+      "name": "Build the Part II use cases",
+      "rangeLabel": "H103–H132",
+      "intro": "H103–H108 cover federating an app (33% of Part II), H109–H114 securing an API (20%), H115–H120 the Sign-In Widget (20%), and H121–H126 the Management SDK (27%). H127–H132 cover hooks, which are 9% of Part I. Resource: [Okta Journeys](https://developer.okta.com/docs/journeys/)."
+    },
+    {
+      "id": 5,
+      "name": "Exam prep",
+      "rangeLabel": "H133–H150",
+      "intro": ""
+    }
+  ],
+  "sessions": [
+    {
+      "code": "H001",
+      "firstHour": 1,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 1,
+      "isDeliverable": false,
+      "body": "Setup. Install VS Code, Node.js LTS, Git, and Postman, and create a free Netlify account. In a terminal, check that `node -v` and `git --version` print version numbers."
+    },
+    {
+      "code": "H002",
+      "firstHour": 2,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 1,
+      "isDeliverable": false,
+      "body": "Orientation. Skim the [study guide](https://certification.okta.com/page/okta-developer-wic-exam-study-guide) from start to finish without trying to understand it yet. Set up flashcards (Anki or paper) and read through the topic tracker."
+    },
+    {
+      "code": "H003",
+      "firstHour": 3,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 1,
+      "isDeliverable": false,
+      "body": "HTTP basics. Read MDN's \"An overview of HTTP\". Write down what a request, a response, a URL, a method, and a status code are."
+    },
+    {
+      "code": "H004",
+      "firstHour": 4,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 1,
+      "isDeliverable": false,
+      "body": "Methods, status codes, and headers. Skim MDN's \"HTTP request methods\", \"HTTP response status codes\", and \"HTTP headers\". In Postman, send `GET https://postman-echo.com/get` and `GET https://postman-echo.com/status/404`, then read each response's status and headers."
+    },
+    {
+      "code": "H005",
+      "firstHour": 5,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 1,
+      "isDeliverable": false,
+      "body": "Cookies, HTTPS, and JSON. Read MDN's \"Using HTTP cookies\" and find out what HTTPS protects. In Postman, send `GET https://postman-echo.com/cookies/set?study=okta` and find the cookie in the response's Cookies tab. Learn JSON syntax."
+    },
+    {
+      "code": "H006",
+      "firstHour": 6,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 1,
+      "isDeliverable": true,
+      "body": "**Deliverable.** In your browser's DevTools (Network tab), sign in to a site you use and find the sign-in request, its status code, and the cookie set afterward. Don't share screenshots of this, since DevTools can show your password. Then send a GET to `/get` and a POST with a JSON body to `/post` on Postman Echo, and explain each part of both responses in your notes."
+    },
+    {
+      "code": "H007",
+      "firstHour": 7,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 2,
+      "isDeliverable": false,
+      "body": "Terminal. Work through MDN's \"Command line crash course\". Practice `pwd`, `ls`, `cd`, `mkdir`, and running `node -e \"console.log('hi')\"`."
+    },
+    {
+      "code": "H008",
+      "firstHour": 8,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 2,
+      "isDeliverable": false,
+      "body": "Git. Read Pro Git chapter 2, \"Git Basics\", sections 2.1–2.3. Create a `study` folder as a Git repo and practice `git init`, `status`, `add`, `commit`, and `log`."
+    },
+    {
+      "code": "H009",
+      "firstHour": 9,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 2,
+      "isDeliverable": false,
+      "body": "JavaScript 1. javascript.info: \"Hello, world!\", \"Code structure\", \"Variables\", \"Data types\", \"Basic operators, maths\", \"Comparisons\". Run the examples with `node`, using `console.log` wherever the examples use `alert`."
+    },
+    {
+      "code": "H010",
+      "firstHour": 10,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 2,
+      "isDeliverable": false,
+      "body": "JavaScript 2. javascript.info: \"Conditional branching\", \"Logical operators\", \"Loops: while and for\", \"Functions\", \"Function expressions\", \"Arrow functions, the basics\"."
+    },
+    {
+      "code": "H011",
+      "firstHour": 11,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 2,
+      "isDeliverable": false,
+      "body": "JavaScript 3. javascript.info: \"Objects\", \"Arrays\", \"JSON methods, toJSON\"."
+    },
+    {
+      "code": "H012",
+      "firstHour": 12,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 2,
+      "isDeliverable": true,
+      "body": "**Deliverable.** Write three small programs: a loop that prints numbers by a rule (for example, FizzBuzz), a function that turns a user object into a sentence, and a script that parses a JSON string and prints two fields. Run each with `node` and commit each one to Git."
+    },
+    {
+      "code": "H013",
+      "firstHour": 13,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 3,
+      "isDeliverable": false,
+      "body": "Working with arrays and objects. javascript.info: \"Array methods\" (focus on `map`, `filter`, `find`), \"Object.keys, values, entries\", \"Destructuring assignment\"."
+    },
+    {
+      "code": "H014",
+      "firstHour": 14,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 3,
+      "isDeliverable": false,
+      "body": "Modules and errors. javascript.info: \"Modules, introduction\", \"Export and Import\", \"Error handling, try...catch\". Node also supports the older `require()` style, which you'll see in many samples."
+    },
+    {
+      "code": "H015",
+      "firstHour": 15,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 3,
+      "isDeliverable": false,
+      "body": "Callbacks and promises. javascript.info: \"Introduction: callbacks\", \"Promise\", \"Promises chaining\"."
+    },
+    {
+      "code": "H016",
+      "firstHour": 16,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 3,
+      "isDeliverable": false,
+      "body": "Async/await. javascript.info: \"Error handling with promises\", \"Async/await\". Rewrite one promise chain from H015 using `async`/`await`."
+    },
+    {
+      "code": "H017",
+      "firstHour": 17,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 3,
+      "isDeliverable": false,
+      "body": "fetch. javascript.info: \"Fetch\". Node 18 and later include `fetch`. Write a script that fetches `https://jsonplaceholder.typicode.com/users` and prints each user's name and email."
+    },
+    {
+      "code": "H018",
+      "firstHour": 18,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 3,
+      "isDeliverable": true,
+      "body": "**Deliverable.** A Node script that fetches a list from a public API, prints selected fields, and prints a clear message when the request fails (test it with a wrong URL). Commit it to Git."
+    },
+    {
+      "code": "H019",
+      "firstHour": 19,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 4,
+      "isDeliverable": false,
+      "body": "Node.js and npm. Node.js Learn: the \"Getting Started\" and \"Package Management\" sections. Run `npm init -y`, install a package, and add a `start` script to `package.json`."
+    },
+    {
+      "code": "H020",
+      "firstHour": 20,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 4,
+      "isDeliverable": false,
+      "body": "Environment variables. Node.js Learn: the \"Command Line\" section on environment variables. Load settings from a `.env` file with `node --env-file=.env` or the `dotenv` package, and add `.env` to `.gitignore`."
+    },
+    {
+      "code": "H021",
+      "firstHour": 21,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 4,
+      "isDeliverable": false,
+      "body": "Express basics. Express docs: \"Hello world\" and \"Basic routing\". Build a server with a `GET /hello` route that returns JSON."
+    },
+    {
+      "code": "H022",
+      "firstHour": 22,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 4,
+      "isDeliverable": false,
+      "body": "Express requests. Read route parameters (`/users/:id`), query strings, and JSON bodies (`express.json()`). Express docs: \"Using middleware\". Write a middleware function that logs each request."
+    },
+    {
+      "code": "H023",
+      "firstHour": 23,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 4,
+      "isDeliverable": false,
+      "body": "Status codes and static files. Return 400 and 404 responses with JSON error bodies. Express docs: \"Serving static files in Express\". Test every route in Postman."
+    },
+    {
+      "code": "H024",
+      "firstHour": 24,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 4,
+      "isDeliverable": true,
+      "body": "**Deliverable.** An Express server with `GET /hello`, `GET /users/:id`, and `POST /echo`, correct status codes, and its port read from `.env`. Save the requests in a Postman collection and commit the code."
+    },
+    {
+      "code": "H025",
+      "firstHour": 25,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 5,
+      "isDeliverable": false,
+      "body": "HTML basics. Follow MDN's beginner HTML tutorial in \"Learn web development\". Build a page with a heading, a button, and a `<script>` tag."
+    },
+    {
+      "code": "H026",
+      "firstHour": 26,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 5,
+      "isDeliverable": false,
+      "body": "DOM and events. javascript.info: \"DOM tree\", \"Searching: getElement*, querySelector*\", \"Modifying the document\", \"Introduction to browser events\". Make the button change text on the page."
+    },
+    {
+      "code": "H027",
+      "firstHour": 27,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 5,
+      "isDeliverable": false,
+      "body": "Browser storage and fetch. javascript.info: \"Cookies, document.cookie\", \"LocalStorage, sessionStorage\". Fetch data from a public API in the page and display it."
+    },
+    {
+      "code": "H028",
+      "firstHour": 28,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 5,
+      "isDeliverable": false,
+      "body": "Same-origin policy and CORS. Read MDN's \"Same-origin policy\" and \"Cross-Origin Resource Sharing (CORS)\", and javascript.info's \"Fetch: Cross-Origin Requests\". Serve your page on one port (a second Express app with `express.static`, or `npx serve`) and call your Week 4 server on another port. Find the CORS error in DevTools, then fix it on the server with the `Access-Control-Allow-Origin` header or the `cors` package."
+    },
+    {
+      "code": "H029",
+      "firstHour": 29,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 5,
+      "isDeliverable": false,
+      "body": "Netlify. Deploy your page with Netlify Drop. Then install the Netlify CLI and add a function in `netlify/functions/` that returns JSON (Netlify docs: Functions)."
+    },
+    {
+      "code": "H030",
+      "firstHour": 30,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 5,
+      "isDeliverable": true,
+      "body": "**Deliverable.** Using the Netlify CLI, deploy a page with a button that calls your own Netlify Function and displays its response."
+    },
+    {
+      "code": "H031",
+      "firstHour": 31,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 6,
+      "isDeliverable": false,
+      "body": "REST concepts. Learn about resources and URLs, what each verb does, and the MDN glossary entries \"Idempotent\" and \"Safe\". Note which of your Week 4 routes are safe and which are idempotent."
+    },
+    {
+      "code": "H032",
+      "firstHour": 32,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 6,
+      "isDeliverable": false,
+      "body": "Pagination and rate limits. In Postman, send `GET https://api.github.com/repos/nodejs/node/issues?per_page=2`. Find the `Link` header and follow its `rel=\"next\"` URL, then find the rate limit headers. Read MDN's pages on status 429 and the `Retry-After` header. Okta's APIs use the same patterns."
+    },
+    {
+      "code": "H033",
+      "firstHour": 33,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 6,
+      "isDeliverable": false,
+      "body": "API authentication. Learn the difference between API keys and bearer tokens, and how the `Authorization` header works. In Postman, try basic auth against `https://postman-echo.com/basic-auth` (username `postman`, password `password`)."
+    },
+    {
+      "code": "H034",
+      "firstHour": 34,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 6,
+      "isDeliverable": false,
+      "body": "Postman environments. Postman Learning Center: variables and environments. Create an environment with a `baseUrl` variable and switch your Week 4 collection to use `{{baseUrl}}`."
+    },
+    {
+      "code": "H035",
+      "firstHour": 35,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 6,
+      "isDeliverable": false,
+      "body": "Postman scripts. Postman Learning Center: scripts. Write a post-response script that checks the status code with `pm.test` and saves a value with `pm.environment.set`."
+    },
+    {
+      "code": "H036",
+      "firstHour": 36,
+      "hours": 1,
+      "phaseId": 0,
+      "plannedWeek": 6,
+      "isDeliverable": true,
+      "body": "**Deliverable and Phase 0 gate.** A Postman collection in which a script saves a value from one response and the next request sends it, with status-code tests on both requests. Gate: you can write a small Express app, run it, and call it from Postman."
+    },
+    {
+      "code": "H037",
+      "firstHour": 37,
+      "hours": 1,
+      "phaseId": 1,
+      "plannedWeek": 7,
+      "isDeliverable": false,
+      "body": "Authentication vs. authorization. Learn about identity, credentials, and the three factor types (something you know, something you have, something you are). Learn what MFA and passwordless sign-in mean."
+    },
+    {
+      "code": "H038",
+      "firstHour": 38,
+      "hours": 1,
+      "phaseId": 1,
+      "plannedWeek": 7,
+      "isDeliverable": false,
+      "body": "Sessions in sign-in. Learn how a session cookie keeps you signed in, how session lifetimes and sign-out work, and how a session at the identity provider differs from a session in the app. Revisit your H006 DevTools notes."
+    },
+    {
+      "code": "H039",
+      "firstHour": 39,
+      "hours": 1,
+      "phaseId": 1,
+      "plannedWeek": 7,
+      "isDeliverable": false,
+      "body": "SSO and federation. Learn about the identity provider (IdP) and the service provider (SP), also called the relying party. Learn how trust works through signed assertions or tokens, and the difference between IdP-initiated and SP-initiated sign-in."
+    },
+    {
+      "code": "H040",
+      "firstHour": 40,
+      "hours": 1,
+      "phaseId": 1,
+      "plannedWeek": 7,
+      "isDeliverable": false,
+      "body": "SAML basics. Read \"What are SAML, OAuth, and OIDC?\". Learn what a SAML assertion, attributes, the ACS URL, the entity ID, and metadata are."
+    },
+    {
+      "code": "H041",
+      "firstHour": 41,
+      "hours": 1,
+      "phaseId": 1,
+      "plannedWeek": 7,
+      "isDeliverable": false,
+      "body": "Directories and lifecycle. Learn about users, groups, and attributes; joiners, movers, and leavers; provisioning and deprovisioning; and just-in-time (JIT) provisioning and account linking."
+    },
+    {
+      "code": "H042",
+      "firstHour": 42,
+      "hours": 1,
+      "phaseId": 1,
+      "plannedWeek": 7,
+      "isDeliverable": true,
+      "body": "**Deliverable.** A one-page glossary of about 30 terms from H037–H041 in your own words, turned into flashcards."
+    },
+    {
+      "code": "H043",
+      "firstHour": 43,
+      "hours": 1,
+      "phaseId": 1,
+      "plannedWeek": 8,
+      "isDeliverable": false,
+      "body": "Watch the first half of \"OAuth 2.0 and OpenID Connect (in plain English)\". Note the OAuth roles and the problem OAuth solves."
+    },
+    {
+      "code": "H044",
+      "firstHour": 44,
+      "hours": 1,
+      "phaseId": 1,
+      "plannedWeek": 8,
+      "isDeliverable": false,
+      "body": "Finish the talk, then read \"An Illustrated Guide to OAuth and OpenID Connect\". Write down the four OAuth roles, what scopes and consent are, and how access tokens differ from refresh tokens."
+    },
+    {
+      "code": "H045",
+      "firstHour": 45,
+      "hours": 1,
+      "phaseId": 1,
+      "plannedWeek": 8,
+      "isDeliverable": false,
+      "body": "Grant types and client types. Read oauth.net's grant types page: authorization code, PKCE, client credentials, device code, and refresh token, plus why the implicit and password grants are legacy. Write down the difference between trusted (confidential) and untrusted (public) clients, and which grant each should use."
+    },
+    {
+      "code": "H046",
+      "firstHour": 46,
+      "hours": 1,
+      "phaseId": 1,
+      "plannedWeek": 8,
+      "isDeliverable": false,
+      "body": "Authorization code flow. Step through it in the OAuth 2.0 Playground. Note what each parameter does (`response_type`, `client_id`, `redirect_uri`, `scope`, `state`) and how the code is exchanged for tokens."
+    },
+    {
+      "code": "H047",
+      "firstHour": 47,
+      "hours": 1,
+      "phaseId": 1,
+      "plannedWeek": 8,
+      "isDeliverable": false,
+      "body": "PKCE. Step through the PKCE flow in the Playground. Explain what `code_verifier` and `code_challenge` do and how PKCE protects public clients."
+    },
+    {
+      "code": "H048",
+      "firstHour": 48,
+      "hours": 1,
+      "phaseId": 1,
+      "plannedWeek": 8,
+      "isDeliverable": true,
+      "body": "**Deliverable.** Draw the authorization code flow and the PKCE flow from memory, label every parameter, then check your drawings against the Playground."
+    },
+    {
+      "code": "H049",
+      "firstHour": 49,
+      "hours": 1,
+      "phaseId": 1,
+      "plannedWeek": 9,
+      "isDeliverable": false,
+      "body": "OpenID Connect. Learn what OIDC adds to OAuth: the ID token, the userinfo endpoint, and the scopes `openid`, `profile`, `email`, and `offline_access`. Run the OpenID Connect flow in the Playground."
+    },
+    {
+      "code": "H050",
+      "firstHour": 50,
+      "hours": 1,
+      "phaseId": 1,
+      "plannedWeek": 9,
+      "isDeliverable": false,
+      "body": "JWT structure. Read JWT.io's introduction: the header, payload, and signature, and base64url encoding. Decode the ID token from H049 on JWT.io."
+    },
+    {
+      "code": "H051",
+      "firstHour": 51,
+      "hours": 1,
+      "phaseId": 1,
+      "plannedWeek": 9,
+      "isDeliverable": false,
+      "body": "Claims. Learn `iss`, `sub`, `aud`, `exp`, `iat`, `nonce`, `auth_time`, and `amr`. Learn who each token is for: the ID token is for the client app, and the access token is for the API."
+    },
+    {
+      "code": "H052",
+      "firstHour": 52,
+      "hours": 1,
+      "phaseId": 1,
+      "plannedWeek": 9,
+      "isDeliverable": false,
+      "body": "Validation. Open `https://accounts.google.com/.well-known/openid-configuration` and find its `jwks_uri`. Learn how an app checks a signature against the JWKS keys and then checks the claims. Compare local validation with introspection, and learn how revocation works."
+    },
+    {
+      "code": "H053",
+      "firstHour": 53,
+      "hours": 1,
+      "phaseId": 1,
+      "plannedWeek": 9,
+      "isDeliverable": false,
+      "body": "Token lifetimes and storage. Learn why access tokens are short-lived, how refresh tokens work, and where server apps and single-page apps each keep tokens. Review all your Phase 1 flashcards."
+    },
+    {
+      "code": "H054",
+      "firstHour": 54,
+      "hours": 1,
+      "phaseId": 1,
+      "plannedWeek": 9,
+      "isDeliverable": true,
+      "body": "**Deliverable and Phase 1 gate.** Decode a token on JWT.io and write every check an app must make before trusting it, plus when you'd use introspection instead. Gate: without notes, you can draw the authorization code + PKCE flow and explain what each token is for."
+    },
+    {
+      "code": "H055",
+      "firstHour": 55,
+      "hours": 1,
+      "phaseId": 2,
+      "plannedWeek": 10,
+      "isDeliverable": false,
+      "body": "Your org. Sign up for an Integrator Free Plan org (you need a business email), activate your admin account, and set up MFA for it. Note your Okta domain, which is your admin URL without `-admin`. Tour the Admin Console, then enroll in the Okta Developer Series."
+    },
+    {
+      "code": "H056",
+      "firstHour": 56,
+      "hours": 1,
+      "phaseId": 2,
+      "plannedWeek": 10,
+      "isDeliverable": false,
+      "body": "Users. In Directory > People, create users with different activation and password options and watch their statuses change. Suspend, unsuspend, reset the password of, and deactivate a user. You can only have 10 active users, so delete test users once you're done with them."
+    },
+    {
+      "code": "H057",
+      "firstHour": 57,
+      "hours": 1,
+      "phaseId": 2,
+      "plannedWeek": 10,
+      "isDeliverable": false,
+      "body": "User statuses. Study guide: *User Status* and *Understanding User Status Values*. Draw a diagram of the statuses (STAGED, PROVISIONED, ACTIVE, RECOVERY, LOCKED_OUT, PASSWORD_EXPIRED, SUSPENDED, DEPROVISIONED) and the actions that move a user between them."
+    },
+    {
+      "code": "H058",
+      "firstHour": 58,
+      "hours": 1,
+      "phaseId": 2,
+      "plannedWeek": 10,
+      "isDeliverable": false,
+      "body": "Groups and group rules. Create two groups and add members by hand. Create a group rule based on an attribute (for example, department) and check that a new user lands in the right group."
+    },
+    {
+      "code": "H059",
+      "firstHour": 59,
+      "hours": 1,
+      "phaseId": 2,
+      "plannedWeek": 10,
+      "isDeliverable": false,
+      "body": "Universal Directory and the System Log. In the Profile Editor, add a custom attribute to the Okta user profile, and learn what profile sourcing means. In the System Log, find the events for your changes."
+    },
+    {
+      "code": "H060",
+      "firstHour": 60,
+      "hours": 1,
+      "phaseId": 2,
+      "plannedWeek": 10,
+      "isDeliverable": true,
+      "body": "**Deliverable.** 3 users, 2 groups, and a group rule driven by your custom attribute. Find each change in the System Log and note its event type."
+    },
+    {
+      "code": "H061",
+      "firstHour": 61,
+      "hours": 1,
+      "phaseId": 2,
+      "plannedWeek": 11,
+      "isDeliverable": false,
+      "body": "OIDC app types. Study guide: *Recommended Flow by Application Type*. Learn the Web, SPA, Native, and API Services app types and the grants each uses. Create a Web app integration and look at every setting."
+    },
+    {
+      "code": "H062",
+      "firstHour": 62,
+      "hours": 1,
+      "phaseId": 2,
+      "plannedWeek": 11,
+      "isDeliverable": false,
+      "body": "Authorization servers. Study guide: *What is an authorization server*. Compare the org authorization server with the custom one named \"default\". In Security > API, look at the default server's issuer, scopes, claims, and access policies."
+    },
+    {
+      "code": "H063",
+      "firstHour": 63,
+      "hours": 1,
+      "phaseId": 2,
+      "plannedWeek": 11,
+      "isDeliverable": false,
+      "body": "OIDC Debugger. Watch the exam page's prep video \"Creating an OIDC App and testing it with OIDC Debugger\". Add `https://oidcdebugger.com/debug` as a redirect URI on your app, get an ID token with OIDC Debugger, and decode it on JWT.io."
+    },
+    {
+      "code": "H064",
+      "firstHour": 64,
+      "hours": 1,
+      "phaseId": 2,
+      "plannedWeek": 11,
+      "isDeliverable": false,
+      "body": "Claims and scopes. Add a `groups` claim (filter: matches regex `.*`) and a custom scope to the default authorization server. Request the scope and check the claim on JWT.io."
+    },
+    {
+      "code": "H065",
+      "firstHour": 65,
+      "hours": 1,
+      "phaseId": 2,
+      "plannedWeek": 11,
+      "isDeliverable": false,
+      "body": "Access policies and Trusted Origins. Learn what access policy rules control: which clients, grant types, and scopes they allow, and token lifetimes. Study guide: *Enable CORS*. Learn when an origin needs CORS, redirect, or both."
+    },
+    {
+      "code": "H066",
+      "firstHour": 66,
+      "hours": 1,
+      "phaseId": 2,
+      "plannedWeek": 11,
+      "isDeliverable": true,
+      "body": "**Deliverable.** An ID token from your org that includes your `groups` claim, and an access token that includes your custom scope. Use the `iss` claim to note which authorization server issued each."
+    },
+    {
+      "code": "H067",
+      "firstHour": 67,
+      "hours": 1,
+      "phaseId": 2,
+      "plannedWeek": 12,
+      "isDeliverable": false,
+      "body": "Session and sign-in policies. Study guide: *Okta Sign On Policy*. Compare the global session policy with authentication policies (app sign-in policies). Create an authentication policy for one app that requires two factors."
+    },
+    {
+      "code": "H068",
+      "firstHour": 68,
+      "hours": 1,
+      "phaseId": 2,
+      "plannedWeek": 12,
+      "isDeliverable": false,
+      "body": "Authenticators and passwords. In Security > Authenticators, choose which authenticators users can enroll and use. Email is usually the easiest to test. Study guide: *Password Policy*. Learn the complexity, lockout, and recovery settings."
+    },
+    {
+      "code": "H069",
+      "firstHour": 69,
+      "hours": 1,
+      "phaseId": 2,
+      "plannedWeek": 12,
+      "isDeliverable": false,
+      "body": "Self-service registration. Set up a profile enrollment policy that lets users sign up for your app, then register a test user. Okta Learning: Implement B2C Self-Service Registration with Okta."
+    },
+    {
+      "code": "H070",
+      "firstHour": 70,
+      "hours": 1,
+      "phaseId": 2,
+      "plannedWeek": 12,
+      "isDeliverable": false,
+      "body": "External identity providers. Study guide: *External Identity Providers* and *Account Linking and Just-in-Time Provisioning*. Learn routing rules, account linking, and JIT provisioning. Optional: set up Google as an identity provider."
+    },
+    {
+      "code": "H071",
+      "firstHour": 71,
+      "hours": 1,
+      "phaseId": 2,
+      "plannedWeek": 12,
+      "isDeliverable": false,
+      "body": "Sign-in options. Study guide: *Okta Sign-In Widget* and *Application Types*. Write the pros and cons of the Okta-hosted sign-in page, the embedded Sign-In Widget, and a fully custom sign-in page."
+    },
+    {
+      "code": "H072",
+      "firstHour": 72,
+      "hours": 1,
+      "phaseId": 2,
+      "plannedWeek": 12,
+      "isDeliverable": true,
+      "body": "**Deliverable and Phase 2 gate.** An app that asks for a second factor at sign-in, and a working self-service registration. Gate: without a tutorial, you can create an OIDC app, assign it, add a claim, and require MFA for it."
+    },
+    {
+      "code": "H073",
+      "firstHour": 73,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 13,
+      "isDeliverable": false,
+      "body": "API token and Postman. Watch the exam page's prep video \"Downloading and Setting Up Postman\". Create an API token (Security > API > Tokens), import Okta's Postman collections, set your org URL and token in the collection's environment, and list users."
+    },
+    {
+      "code": "H074",
+      "firstHour": 74,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 13,
+      "isDeliverable": false,
+      "body": "Verbs, headers, and media types. Study guide: *Media Types*. Learn which verb Okta uses for each kind of operation (for users, `POST` updates part of a profile and `PUT` replaces all of it). Learn the required headers (`Accept`, `Content-Type`) and how `User-Agent` and `X-Forwarded-For` identify where a request came from."
+    },
+    {
+      "code": "H075",
+      "firstHour": 75,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 13,
+      "isDeliverable": false,
+      "body": "Pagination and search. Study guide: *Pagination* and *Users API - List Users*. Use `limit`, `after`, and the `Link` header, plus the `q`, `filter`, and `search` parameters."
+    },
+    {
+      "code": "H076",
+      "firstHour": 76,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 13,
+      "isDeliverable": false,
+      "body": "Rate limits. Study guide: *Rate Limits*, plus its link on rate limit headers. Learn the `X-Rate-Limit-Limit`, `X-Rate-Limit-Remaining`, and `X-Rate-Limit-Reset` headers and the 429 response. Free orgs have lower limits."
+    },
+    {
+      "code": "H077",
+      "firstHour": 77,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 13,
+      "isDeliverable": false,
+      "body": "Errors and CORS. Study guide: *Okta Error Codes and Descriptions* and *Cross-Origin Resource Sharing (CORS)*. Learn the error object's fields (`errorCode`, `errorSummary`, `errorCauses`) and which Okta endpoints a browser may call."
+    },
+    {
+      "code": "H078",
+      "firstHour": 78,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 13,
+      "isDeliverable": true,
+      "body": "**Deliverable.** In Postman, page through users two at a time, cause a 400 error (bad body) and a 404 error (bad ID), read both error bodies, and record the rate limit headers from one response."
+    },
+    {
+      "code": "H079",
+      "firstHour": 79,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 14,
+      "isDeliverable": false,
+      "body": "Create users. Study guide: *Users API - Request Parameters* and *Users API - Create User in Group*. Create a user with a password, one without credentials, one with `activate=false`, and one directly in a group."
+    },
+    {
+      "code": "H080",
+      "firstHour": 80,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 14,
+      "isDeliverable": false,
+      "body": "User lifecycle operations. Activate, deactivate, suspend, unsuspend, unlock, reset the password of, expire the password of, and delete users. Deleting takes two calls: the first deactivates the user and the second deletes them. Note which statuses allow each call."
+    },
+    {
+      "code": "H081",
+      "firstHour": 81,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 14,
+      "isDeliverable": false,
+      "body": "Groups API. Study guide: *Add Group*, *Group Operations*, *Create Group Rule*. Create and update groups, list and change their members, and create and activate a group rule. Okta Learning: Explore the Okta Data Model via the Okta Core API."
+    },
+    {
+      "code": "H082",
+      "firstHour": 82,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 14,
+      "isDeliverable": false,
+      "body": "Apps API. Study guide: *Apps API* and *Apps API - List groups assigned to application*. List apps, assign a user and a group to an app, and list the groups assigned to it."
+    },
+    {
+      "code": "H083",
+      "firstHour": 83,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 14,
+      "isDeliverable": false,
+      "body": "Profiles and sourcing. Study guide: *User Properties* and *Provider Object*. Update profile attributes, including your custom one, and learn how profile sourcing changes what you can edit."
+    },
+    {
+      "code": "H084",
+      "firstHour": 84,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 14,
+      "isDeliverable": true,
+      "body": "**Deliverable.** A joiner, mover, leaver lifecycle done only through the API: create a staged user, activate them, change their department so a group rule moves them, assign an app, then suspend, deactivate, and delete them. Save each request in a Postman folder."
+    },
+    {
+      "code": "H085",
+      "firstHour": 85,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 15,
+      "isDeliverable": false,
+      "body": "Schemas API. Study guide: *User Schema Property Types and Validation* and *Schema API*. Read the user schema, add a custom property with validation, and look at an app's user schema."
+    },
+    {
+      "code": "H086",
+      "firstHour": 86,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 15,
+      "isDeliverable": false,
+      "body": "Policies API. Study guide: *Authorization Servers - Policy Operations*, *Okta Sign On Policy*, *Password Policy*. List policies by type and read their rules. Compare them with what you set up in H067–H069."
+    },
+    {
+      "code": "H087",
+      "firstHour": 87,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 15,
+      "isDeliverable": false,
+      "body": "Authenticators API. Study guide: *Authenticators Administration API*. List authenticators, read one, and learn which operations the API supports."
+    },
+    {
+      "code": "H088",
+      "firstHour": 88,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 15,
+      "isDeliverable": false,
+      "body": "Authorization Servers API. Study guide: *Create an Authorization Server*. Create an authorization server, then add a scope and a claim to it."
+    },
+    {
+      "code": "H089",
+      "firstHour": 89,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 15,
+      "isDeliverable": false,
+      "body": "Authorization server policies. Add an access policy and a rule to your new server through the API, then get a token from it."
+    },
+    {
+      "code": "H090",
+      "firstHour": 90,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 15,
+      "isDeliverable": true,
+      "body": "**Deliverable.** Using only the API, create a custom user attribute and a custom authorization server with a scope, a claim, and a policy rule. A token from that server shows your claim."
+    },
+    {
+      "code": "H091",
+      "firstHour": 91,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 16,
+      "isDeliverable": false,
+      "body": "Authentication API. Study guide: *Authentication transaction model* and *Authentication API*. Learn the `/api/v1/authn` transaction states (`SUCCESS`, `MFA_REQUIRED`, `PASSWORD_EXPIRED`, `LOCKED_OUT`, and others), the `stateToken`, and the `sessionToken`."
+    },
+    {
+      "code": "H092",
+      "firstHour": 92,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 16,
+      "isDeliverable": false,
+      "body": "Try `/authn`. In Postman, call `/api/v1/authn` for a test user and get a `sessionToken`. Try a wrong password and read the response."
+    },
+    {
+      "code": "H093",
+      "firstHour": 93,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 16,
+      "isDeliverable": false,
+      "body": "Session token to browser session. Study guide: *Session Token* and *Retrieving a session cookie by visiting an application embed link*. Use the session token in an `/authorize` request and confirm in DevTools that Okta set a session cookie."
+    },
+    {
+      "code": "H094",
+      "firstHour": 94,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 16,
+      "isDeliverable": false,
+      "body": "Sessions API. Study guide: *Get Current Session* and *Clear User Sessions*. While signed in, open `https://{yourOktaDomain}/api/v1/sessions/me` in the browser. Close a session, then clear all of a user's sessions through the API."
+    },
+    {
+      "code": "H095",
+      "firstHour": 95,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 16,
+      "isDeliverable": false,
+      "body": "Ways to create a session. Compare the Okta-hosted sign-in page, `/authorize` with a session token, and an app embed link. Study guide: *Suspend User*. Learn what suspending a user does to their sessions."
+    },
+    {
+      "code": "H096",
+      "firstHour": 96,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 16,
+      "isDeliverable": true,
+      "body": "**Deliverable.** Sign in through `/authn`, turn the session token into a browser session, and confirm the session exists. Then clear the user's sessions through the API and confirm the browser is signed out."
+    },
+    {
+      "code": "H097",
+      "firstHour": 97,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 17,
+      "isDeliverable": false,
+      "body": "`/authorize` and `/token`. Study guide: *Implement the Authorization Code Flow* (under Part II). Run the authorization code flow against your custom authorization server, either with Postman's OAuth 2.0 helper or as separate requests."
+    },
+    {
+      "code": "H098",
+      "firstHour": 98,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 17,
+      "isDeliverable": false,
+      "body": "`/userinfo`, `/keys`, and refresh tokens. Call `/userinfo` with an access token. Fetch the JWKS and match its `kid` to the one in your token's header. Study guide: *Get a Refresh Token*. Enable the refresh token grant, request `offline_access`, and use the refresh token."
+    },
+    {
+      "code": "H099",
+      "firstHour": 99,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 17,
+      "isDeliverable": false,
+      "body": "`/introspect` and `/revoke`. Study guide: *OpenID Connect & OAuth 2.0 API - Introspect Endpoint* and *Validate Access Tokens Overview*. Introspect a token, revoke it, and introspect it again. Note when to use each check: introspection sees revocations but costs a network call, while local validation is fast but can't see revocations."
+    },
+    {
+      "code": "H100",
+      "firstHour": 100,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 17,
+      "isDeliverable": false,
+      "body": "Client credentials. Create an API Services app, give your custom authorization server a scope and rule for it, and get a token with the client credentials grant."
+    },
+    {
+      "code": "H101",
+      "firstHour": 101,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 17,
+      "isDeliverable": false,
+      "body": "OAuth for Okta. Read \"Implement OAuth for Okta\". Only the org authorization server issues tokens for Okta's own APIs, using scopes like `okta.users.read`. Then read study guide: *Dynamic Client Registrations API* and *Enable Consent using the APIs*."
+    },
+    {
+      "code": "H102",
+      "firstHour": 102,
+      "hours": 1,
+      "phaseId": 3,
+      "plannedWeek": 17,
+      "isDeliverable": true,
+      "body": "**Deliverable and Phase 3 gate.** A Postman folder that gets a client credentials token, introspects it (`\"active\": true`), revokes it, and introspects it again (`\"active\": false`), plus a refresh token request. Gate: using only the API reference, you can do the common user, group, app, and token operations in Postman."
+    },
+    {
+      "code": "H103",
+      "firstHour": 103,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 18,
+      "isDeliverable": false,
+      "body": "Run the sample. Clone [okta-express-sample](https://github.com/okta-samples/okta-express-sample), create a Web app integration with the redirect URIs from the sample's README, configure the sample with your issuer, client ID, and client secret, and sign in."
+    },
+    {
+      "code": "H104",
+      "firstHour": 104,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 18,
+      "isDeliverable": false,
+      "body": "Read the sample. Find where it starts the redirect, handles the callback, and stores the user's session. Map each step to your H048 drawing."
+    },
+    {
+      "code": "H105",
+      "firstHour": 105,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 18,
+      "isDeliverable": false,
+      "body": "Show claims. Show the ID token's claims on a profile page, including the `groups` claim from H064."
+    },
+    {
+      "code": "H106",
+      "firstHour": 106,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 18,
+      "isDeliverable": false,
+      "body": "Custom claim. Study guide: *Create Claims* (under Part II). Add a claim from your custom user attribute and show it on the profile page."
+    },
+    {
+      "code": "H107",
+      "firstHour": 107,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 18,
+      "isDeliverable": false,
+      "body": "Logout. Study guide: *Sign users out of your app*. Implement app logout, which ends the local session, and Okta logout, which calls `/logout` with `id_token_hint` and `post_logout_redirect_uri`. Test both. Okta Learning: Sign In Your Users and Secure Sessions with Okta."
+    },
+    {
+      "code": "H108",
+      "firstHour": 108,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 18,
+      "isDeliverable": true,
+      "body": "**Deliverable.** A profile page that shows the claims, including your custom one, and a logout after which signing in asks for credentials again."
+    },
+    {
+      "code": "H109",
+      "firstHour": 109,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 19,
+      "isDeliverable": false,
+      "body": "Run the API sample. Clone [okta-express-js-api-quickstart](https://github.com/okta-samples/okta-express-js-api-quickstart), point it at your custom authorization server, and call it from Postman with an access token."
+    },
+    {
+      "code": "H110",
+      "firstHour": 110,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 19,
+      "isDeliverable": false,
+      "body": "Read the validation code. Find where it checks the signature, issuer, audience, and expiry, and compare it with your H054 checklist."
+    },
+    {
+      "code": "H111",
+      "firstHour": 111,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 19,
+      "isDeliverable": false,
+      "body": "Scope checks. Require a scope on each route. Return 401 when the token is missing or invalid, and 403 when the token lacks the scope."
+    },
+    {
+      "code": "H112",
+      "firstHour": 112,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 19,
+      "isDeliverable": false,
+      "body": "Call the API from your app. Make your H103 app request the API's scope at sign-in, send the access token as a bearer token, and show the API's response."
+    },
+    {
+      "code": "H113",
+      "firstHour": 113,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 19,
+      "isDeliverable": false,
+      "body": "Machine-to-machine caller. Write a Node script that gets a client credentials token (as in H100) and calls the API. Okta Learning: Secure APIs with Okta API Access Management (paid, optional)."
+    },
+    {
+      "code": "H114",
+      "firstHour": 114,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 19,
+      "isDeliverable": true,
+      "body": "**Deliverable.** The API returns 200 when the token has the right scope, 401 when there's no token, and 403 when the scope is missing. Both your web app and your script can call it."
+    },
+    {
+      "code": "H115",
+      "firstHour": 115,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 20,
+      "isDeliverable": false,
+      "body": "Widget setup. Read [Embedded Sign-In Widget fundamentals](https://developer.okta.com/docs/guides/embedded-siw/main/). Create a SPA app integration, and enable the Interaction Code grant on the app, for the org, and in your authorization server's access policy rule. Add your local URL to Trusted Origins."
+    },
+    {
+      "code": "H116",
+      "firstHour": 116,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 20,
+      "isDeliverable": false,
+      "body": "First widget page. Build the guide's one-page sample, loading the widget from the CDN and configuring your issuer, client ID, redirect URI, and scopes. Sign in and show the user's email."
+    },
+    {
+      "code": "H117",
+      "firstHour": 117,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 20,
+      "isDeliverable": false,
+      "body": "Customize. Study guide: *Okta Sign-In Widget Guide* and *Github - Okta Sign-In Widget*. Change the logo, colors, and text, and turn the registration and password reset links on and off. Okta Learning: Brand Your Okta Customer Identity Experience."
+    },
+    {
+      "code": "H118",
+      "firstHour": 118,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 20,
+      "isDeliverable": false,
+      "body": "Enforce MFA. Give the app an authentication policy that requires two factors. Sign in through the widget and enroll a new authenticator when it asks."
+    },
+    {
+      "code": "H119",
+      "firstHour": 119,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 20,
+      "isDeliverable": false,
+      "body": "Sessions and deployment. Create an Okta session for the user (see H093–H095), then sign out. Deploy the page to Netlify, and add the Netlify URL to the app's redirect URIs and to Trusted Origins."
+    },
+    {
+      "code": "H120",
+      "firstHour": 120,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 20,
+      "isDeliverable": true,
+      "body": "**Deliverable.** A Netlify page where the widget signs a user in, asks for MFA, and shows the user's email."
+    },
+    {
+      "code": "H121",
+      "firstHour": 121,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 21,
+      "isDeliverable": false,
+      "body": "SDK setup. Install [`@okta/okta-sdk-nodejs`](https://github.com/okta/okta-sdk-nodejs), create a client using your org URL and API token from `.env`, and list users."
+    },
+    {
+      "code": "H122",
+      "firstHour": 122,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 21,
+      "isDeliverable": false,
+      "body": "Create users. Create one activated user and one staged user. Handle the error you get when the login already exists."
+    },
+    {
+      "code": "H123",
+      "firstHour": 123,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 21,
+      "isDeliverable": false,
+      "body": "Groups. Find a group by name, or create it if it doesn't exist, then add users to it."
+    },
+    {
+      "code": "H124",
+      "firstHour": 124,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 21,
+      "isDeliverable": false,
+      "body": "Apps. Assign the group to an app and check the assignment in the Admin Console."
+    },
+    {
+      "code": "H125",
+      "firstHour": 125,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 21,
+      "isDeliverable": false,
+      "body": "Make it reliable. Read users from a `users.json` file, skip users who already exist, log failures, and handle rate limits (the SDK's README covers automatic retries)."
+    },
+    {
+      "code": "H126",
+      "firstHour": 126,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 21,
+      "isDeliverable": true,
+      "body": "**Deliverable.** An onboarding script that takes a JSON file and creates the users, the group, and the app assignment, plus a cleanup script that deactivates and deletes those users."
+    },
+    {
+      "code": "H127",
+      "firstHour": 127,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 22,
+      "isDeliverable": false,
+      "body": "Event hook endpoint. Read [Event hooks](https://developer.okta.com/docs/concepts/event-hooks/). Write a Netlify Function that answers Okta's one-time verification request and logs the events Okta sends."
+    },
+    {
+      "code": "H128",
+      "firstHour": 128,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 22,
+      "isDeliverable": false,
+      "body": "Register the event hook. Study guide: *Event Hooks - Create* and *Event Hooks - AuthScheme Object*. Register the hook with an auth header that your function checks, verify the hook, and subscribe to `user.lifecycle.create`. Create a user and find the event in your function's logs."
+    },
+    {
+      "code": "H129",
+      "firstHour": 129,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 22,
+      "isDeliverable": false,
+      "body": "Token inline hook. Read [Inline hooks](https://developer.okta.com/docs/concepts/inline-hooks/) and study guide: *Token Inline Hook Reference*. Write a function that adds a claim, attach the hook to an access policy rule on your custom authorization server, and check the claim on JWT.io."
+    },
+    {
+      "code": "H130",
+      "firstHour": 130,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 22,
+      "isDeliverable": false,
+      "body": "Registration inline hook. Study guide: *Registration Inline Hook Reference*. Write a function that rejects sign-ups from one email domain, attach it to your profile enrollment policy, and test it."
+    },
+    {
+      "code": "H131",
+      "firstHour": 131,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 22,
+      "isDeliverable": false,
+      "body": "SAML assertion and password import hooks. Study guide: *SAML Assertion Inline Hook Reference* and *Password Import Inline Hook Reference*. For each hook, write down what triggers it, what Okta sends, and what your response can change."
+    },
+    {
+      "code": "H132",
+      "firstHour": 132,
+      "hours": 1,
+      "phaseId": 4,
+      "plannedWeek": 22,
+      "isDeliverable": true,
+      "body": "**Deliverable and Phase 4 gate.** A working event hook and token inline hook, plus a one-page summary of all four inline hook types. Gate: using only your notes, you can rebuild each Part II use case from a blank setup."
+    },
+    {
+      "code": "H133",
+      "firstHour": 133,
+      "hours": 1,
+      "phaseId": 5,
+      "plannedWeek": 23,
+      "isDeliverable": false,
+      "body": "System Log. Filter by event type, actor, target, and outcome. Find the failed sign-ins and API errors from your debug log."
+    },
+    {
+      "code": "H134",
+      "firstHour": 134,
+      "hours": 1,
+      "phaseId": 5,
+      "plannedWeek": 23,
+      "isDeliverable": false,
+      "body": "Errors and statuses. Study guide: *Okta Error Codes and Descriptions*. Try three operations that a user's status doesn't allow (for example, activating a user who is already active) and read the errors."
+    },
+    {
+      "code": "H135",
+      "firstHour": 135,
+      "hours": 1,
+      "phaseId": 5,
+      "plannedWeek": 23,
+      "isDeliverable": false,
+      "body": "Free practice exam. Take the [Okta Developer Practice Exam](https://certification.okta.com/okta-developer-practice-exam) (20 questions, 60 minutes) without notes. The exam takes the whole hour. Record the result in the practice exam log."
+    },
+    {
+      "code": "H136",
+      "firstHour": 136,
+      "hours": 1,
+      "phaseId": 5,
+      "plannedWeek": 23,
+      "isDeliverable": false,
+      "body": "Review the practice exam. Read the feedback on every question, and set the matching topic tracker rows to 1."
+    },
+    {
+      "code": "H137",
+      "firstHour": 137,
+      "hours": 1,
+      "phaseId": 5,
+      "plannedWeek": 23,
+      "isDeliverable": false,
+      "body": "Restudy, first pass. Work through your weakest topics."
+    },
+    {
+      "code": "H138",
+      "firstHour": 138,
+      "hours": 1,
+      "phaseId": 5,
+      "plannedWeek": 23,
+      "isDeliverable": false,
+      "body": "Restudy, second pass. Write a flashcard for every question you missed."
+    },
+    {
+      "code": "H139–H141",
+      "firstHour": 139,
+      "hours": 3,
+      "phaseId": 5,
+      "plannedWeek": 24,
+      "isDeliverable": false,
+      "body": "Premier Practice Exam, in one 3-hour sitting on a day off. Take the [Premier Practice Exam](https://certification.okta.com/okdevp1-okta-developer-premier-practice-exam): $75 for 7 attempts, with 18 questions and 3 hands-on use cases. Record the result in the practice exam log."
+    },
+    {
+      "code": "H142",
+      "firstHour": 142,
+      "hours": 1,
+      "phaseId": 5,
+      "plannedWeek": 24,
+      "isDeliverable": false,
+      "body": "Redo the hands-on tasks you failed, from scratch and without notes (part 1)."
+    },
+    {
+      "code": "H143",
+      "firstHour": 143,
+      "hours": 1,
+      "phaseId": 5,
+      "plannedWeek": 24,
+      "isDeliverable": false,
+      "body": "Redo the hands-on tasks you failed (part 2)."
+    },
+    {
+      "code": "H144",
+      "firstHour": 144,
+      "hours": 1,
+      "phaseId": 5,
+      "plannedWeek": 24,
+      "isDeliverable": false,
+      "body": "Review the Part I questions you missed and update the topic tracker."
+    },
+    {
+      "code": "H145",
+      "firstHour": 145,
+      "hours": 1,
+      "phaseId": 5,
+      "plannedWeek": 25,
+      "isDeliverable": false,
+      "body": "Drill: federate an app with OIDC and show its claims, using a new app integration. Spend 20 minutes using only the tools the exam allows, then use the rest of the hour to fix gaps."
+    },
+    {
+      "code": "H146",
+      "firstHour": 146,
+      "hours": 1,
+      "phaseId": 5,
+      "plannedWeek": 25,
+      "isDeliverable": false,
+      "body": "Drill: onboard users with the SDK and APIs. 20 minutes, then fix gaps."
+    },
+    {
+      "code": "H147",
+      "firstHour": 147,
+      "hours": 1,
+      "phaseId": 5,
+      "plannedWeek": 25,
+      "isDeliverable": false,
+      "body": "Drill: secure an API and call it from a client app. 20 minutes, then fix gaps."
+    },
+    {
+      "code": "H148",
+      "firstHour": 148,
+      "hours": 1,
+      "phaseId": 5,
+      "plannedWeek": 25,
+      "isDeliverable": false,
+      "body": "Drill: Sign-In Widget with MFA and a session. 20 minutes, then fix gaps."
+    },
+    {
+      "code": "H149",
+      "firstHour": 149,
+      "hours": 1,
+      "phaseId": 5,
+      "plannedWeek": 25,
+      "isDeliverable": false,
+      "body": "Final fixes. Work on every topic still rated 1, and check the study guide for revisions."
+    },
+    {
+      "code": "H150",
+      "firstHour": 150,
+      "hours": 1,
+      "phaseId": 5,
+      "plannedWeek": 25,
+      "isDeliverable": false,
+      "body": "Book the exam. Check your computer against ProctorU's requirements, go through the \"Ready to book?\" checklist, and book the exam at least 24 hours ahead."
+    }
+  ],
+  "topics": [
+    {
+      "part": "Part I",
+      "domain": "Authentication",
+      "weight": "9%",
+      "topic": "Authentication API transaction model",
+      "sessionRefs": "H091, H092"
+    },
+    {
+      "part": "Part I",
+      "domain": "Authentication",
+      "weight": "9%",
+      "topic": "Pros and cons of each sign-in option: custom page, Okta-hosted page, Sign-In Widget, external identity providers",
+      "sessionRefs": "H070, H071"
+    },
+    {
+      "part": "Part I",
+      "domain": "Authentication",
+      "weight": "9%",
+      "topic": "Ways to create an Okta session",
+      "sessionRefs": "H093, H095"
+    },
+    {
+      "part": "Part I",
+      "domain": "Authentication",
+      "weight": "9%",
+      "topic": "Getting a session cookie through the `/authorize` endpoint",
+      "sessionRefs": "H093"
+    },
+    {
+      "part": "Part I",
+      "domain": "Authentication",
+      "weight": "9%",
+      "topic": "Managing sessions with the Sessions API",
+      "sessionRefs": "H094"
+    },
+    {
+      "part": "Part I",
+      "domain": "SSO and API Access Management with OIDC and OAuth",
+      "weight": "18%",
+      "topic": "Getting tokens with the authorization code flow",
+      "sessionRefs": "H046, H063, H097"
+    },
+    {
+      "part": "Part I",
+      "domain": "SSO and API Access Management with OIDC and OAuth",
+      "weight": "18%",
+      "topic": "Validating tokens",
+      "sessionRefs": "H052, H110"
+    },
+    {
+      "part": "Part I",
+      "domain": "SSO and API Access Management with OIDC and OAuth",
+      "weight": "18%",
+      "topic": "Getting a new access token with a refresh token",
+      "sessionRefs": "H098"
+    },
+    {
+      "part": "Part I",
+      "domain": "SSO and API Access Management with OIDC and OAuth",
+      "weight": "18%",
+      "topic": "Revoking tokens with `/revoke`",
+      "sessionRefs": "H099"
+    },
+    {
+      "part": "Part I",
+      "domain": "SSO and API Access Management with OIDC and OAuth",
+      "weight": "18%",
+      "topic": "Trusted vs. untrusted clients, and the right flow for each",
+      "sessionRefs": "H045"
+    },
+    {
+      "part": "Part I",
+      "domain": "SSO and API Access Management with OIDC and OAuth",
+      "weight": "18%",
+      "topic": "Why authorization code (with PKCE) is safer than implicit",
+      "sessionRefs": "H045, H047"
+    },
+    {
+      "part": "Part I",
+      "domain": "SSO and API Access Management with OIDC and OAuth",
+      "weight": "18%",
+      "topic": "Which flow a service uses to call an API",
+      "sessionRefs": "H045, H100"
+    },
+    {
+      "part": "Part I",
+      "domain": "SSO and API Access Management with OIDC and OAuth",
+      "weight": "18%",
+      "topic": "How OIDC delivers SSO, and every actor in an OIDC flow",
+      "sessionRefs": "H039, H049"
+    },
+    {
+      "part": "Part I",
+      "domain": "SSO and API Access Management with OIDC and OAuth",
+      "weight": "18%",
+      "topic": "Which flow fits each app type",
+      "sessionRefs": "H061"
+    },
+    {
+      "part": "Part I",
+      "domain": "SSO and API Access Management with OIDC and OAuth",
+      "weight": "18%",
+      "topic": "Introspection vs. signature validation",
+      "sessionRefs": "H052, H099"
+    },
+    {
+      "part": "Part I",
+      "domain": "SSO and API Access Management with OIDC and OAuth",
+      "weight": "18%",
+      "topic": "Calling the API efficiently and securely (rate limits, local validation)",
+      "sessionRefs": "H076, H099"
+    },
+    {
+      "part": "Part I",
+      "domain": "Lifecycle Management",
+      "weight": "16%",
+      "topic": "Users API operations",
+      "sessionRefs": "H079, H080"
+    },
+    {
+      "part": "Part I",
+      "domain": "Lifecycle Management",
+      "weight": "16%",
+      "topic": "User objects, user statuses, profile sourcing",
+      "sessionRefs": "H056, H057, H083"
+    },
+    {
+      "part": "Part I",
+      "domain": "Lifecycle Management",
+      "weight": "16%",
+      "topic": "Managing groups, group membership, and group rules with the Groups API",
+      "sessionRefs": "H058, H081"
+    },
+    {
+      "part": "Part I",
+      "domain": "Lifecycle Management",
+      "weight": "16%",
+      "topic": "How JIT provisioning works and when to use it",
+      "sessionRefs": "H041, H070"
+    },
+    {
+      "part": "Part I",
+      "domain": "Administrative APIs",
+      "weight": "20%",
+      "topic": "Okta user schema",
+      "sessionRefs": "H059, H085"
+    },
+    {
+      "part": "Part I",
+      "domain": "Administrative APIs",
+      "weight": "20%",
+      "topic": "App schemas",
+      "sessionRefs": "H085"
+    },
+    {
+      "part": "Part I",
+      "domain": "Administrative APIs",
+      "weight": "20%",
+      "topic": "Policies and rules, and how they affect operations",
+      "sessionRefs": "H067, H086, H089"
+    },
+    {
+      "part": "Part I",
+      "domain": "Administrative APIs",
+      "weight": "20%",
+      "topic": "MFA and the Authenticators administration API",
+      "sessionRefs": "H068, H087"
+    },
+    {
+      "part": "Part I",
+      "domain": "Administrative APIs",
+      "weight": "20%",
+      "topic": "OAuth configuration in Okta (authorization servers)",
+      "sessionRefs": "H062, H088"
+    },
+    {
+      "part": "Part I",
+      "domain": "Administrative APIs",
+      "weight": "20%",
+      "topic": "API Access Management, dynamic client registration, consent",
+      "sessionRefs": "H062, H101"
+    },
+    {
+      "part": "Part I",
+      "domain": "Administrative APIs",
+      "weight": "20%",
+      "topic": "Apps API: app properties, assignments, groups assigned to an app",
+      "sessionRefs": "H082"
+    },
+    {
+      "part": "Part I",
+      "domain": "Debug Techniques",
+      "weight": "9%",
+      "topic": "Investigating issues with the System Log, Admin Dashboard, APIs, and tasks",
+      "sessionRefs": "H059, H133"
+    },
+    {
+      "part": "Part I",
+      "domain": "Debug Techniques",
+      "weight": "9%",
+      "topic": "Okta error codes",
+      "sessionRefs": "H077, H134"
+    },
+    {
+      "part": "Part I",
+      "domain": "Debug Techniques",
+      "weight": "9%",
+      "topic": "When to make API calls, and which user statuses allow each call",
+      "sessionRefs": "H080, H134"
+    },
+    {
+      "part": "Part I",
+      "domain": "Design Principles",
+      "weight": "18%",
+      "topic": "Correct HTTP verbs",
+      "sessionRefs": "H074"
+    },
+    {
+      "part": "Part I",
+      "domain": "Design Principles",
+      "weight": "18%",
+      "topic": "Correct request headers",
+      "sessionRefs": "H074"
+    },
+    {
+      "part": "Part I",
+      "domain": "Design Principles",
+      "weight": "18%",
+      "topic": "Identifying where a request came from with `User-Agent` and `X-Forwarded-For`",
+      "sessionRefs": "H074"
+    },
+    {
+      "part": "Part I",
+      "domain": "Design Principles",
+      "weight": "18%",
+      "topic": "Reading response headers, errors, and status codes",
+      "sessionRefs": "H077"
+    },
+    {
+      "part": "Part I",
+      "domain": "Design Principles",
+      "weight": "18%",
+      "topic": "Pagination",
+      "sessionRefs": "H075"
+    },
+    {
+      "part": "Part I",
+      "domain": "Design Principles",
+      "weight": "18%",
+      "topic": "Media types",
+      "sessionRefs": "H074"
+    },
+    {
+      "part": "Part I",
+      "domain": "Design Principles",
+      "weight": "18%",
+      "topic": "CORS",
+      "sessionRefs": "H028, H077"
+    },
+    {
+      "part": "Part I",
+      "domain": "Design Principles",
+      "weight": "18%",
+      "topic": "Rate limiting",
+      "sessionRefs": "H076"
+    },
+    {
+      "part": "Part I",
+      "domain": "Design Principles",
+      "weight": "18%",
+      "topic": "Redirect vs. CORS as a Trusted Origin",
+      "sessionRefs": "H065, H115"
+    },
+    {
+      "part": "Part I",
+      "domain": "Design Principles",
+      "weight": "18%",
+      "topic": "App logout and global (Okta) logout",
+      "sessionRefs": "H107"
+    },
+    {
+      "part": "Part I",
+      "domain": "Okta Hooks",
+      "weight": "9%",
+      "topic": "Token inline hook",
+      "sessionRefs": "H129"
+    },
+    {
+      "part": "Part I",
+      "domain": "Okta Hooks",
+      "weight": "9%",
+      "topic": "Registration inline hook",
+      "sessionRefs": "H130"
+    },
+    {
+      "part": "Part I",
+      "domain": "Okta Hooks",
+      "weight": "9%",
+      "topic": "SAML assertion inline hook",
+      "sessionRefs": "H131"
+    },
+    {
+      "part": "Part I",
+      "domain": "Okta Hooks",
+      "weight": "9%",
+      "topic": "Password import inline hook",
+      "sessionRefs": "H131"
+    },
+    {
+      "part": "Part I",
+      "domain": "Okta Hooks",
+      "weight": "9%",
+      "topic": "Creating event hooks and event hook objects",
+      "sessionRefs": "H127, H128"
+    },
+    {
+      "part": "Part I",
+      "domain": "Okta Hooks",
+      "weight": "9%",
+      "topic": "Event hook auth scheme",
+      "sessionRefs": "H128"
+    },
+    {
+      "part": "Part I",
+      "domain": "Sign-In Widget",
+      "weight": "2%",
+      "topic": "Configuring and customizing the Sign-In Widget",
+      "sessionRefs": "H116, H117"
+    },
+    {
+      "part": "Part II",
+      "domain": "Hands-on use cases",
+      "weight": "27%",
+      "topic": "Onboard users with the Management SDK and the Users/Groups APIs",
+      "sessionRefs": "H079–H084, H121–H126, H146"
+    },
+    {
+      "part": "Part II",
+      "domain": "Hands-on use cases",
+      "weight": "33%",
+      "topic": "Federate an app with OIDC and display ID token claims",
+      "sessionRefs": "H103–H108, H145"
+    },
+    {
+      "part": "Part II",
+      "domain": "Hands-on use cases",
+      "weight": "20%",
+      "topic": "Secure an API with OAuth and call it from a client app",
+      "sessionRefs": "H097–H102, H109–H114, H147"
+    },
+    {
+      "part": "Part II",
+      "domain": "Hands-on use cases",
+      "weight": "20%",
+      "topic": "Sign-In Widget: custom sign-in, MFA, and a user session",
+      "sessionRefs": "H093–H095, H115–H120, H148"
+    }
+  ],
+  "checklists": {
+    "ready": [
+      "I can explain every topic in the topic tracker in a sentence or two.",
+      "I can do each Part II use case without a tutorial in about 20 minutes.",
+      "My first Premier Practice attempt went well in both parts.",
+      "I've checked the study guide for revisions."
+    ],
+    "examday": [
+      "Valid ID",
+      "Webcam, microphone, and speakers working",
+      "Windows 10+ or macOS 11+",
+      "Wired internet connection of at least 3 Mbps",
+      "Guardian Browser installed",
+      "Postman, Netlify, JWT.io, and OIDC Debugger ready",
+      "Eat and use the restroom beforehand, because the exam runs 150 minutes with no scheduled break",
+      "In Part II, do the tasks in order, since later tasks depend on earlier ones",
+      "Exam taken"
+    ]
+  },
+  "help": {
+    "examFacts": "Sources: [exam page](https://certification.okta.com/okdev1-okta-developer-certification-exam), [study guide](https://certification.okta.com/page/okta-developer-wic-exam-study-guide), [FAQ](https://certification.okta.com/page/faq).\n- The exam costs $250 and each retake costs $100. It's proctored online through ProctorU and offered in English only.\n- Part I: 45 multiple-choice questions in 60 minutes.\n- Part II: 4 hands-on use cases in 90 minutes, in an org Okta provides. The tasks in a use case build on each other ([how Part II works](https://certification.okta.com/page/learn-more-about-hands-on-items)).\n- The exam lasts 150 minutes with no scheduled break. Time left over from Part I doesn't carry into Part II.\n- Allowed tools: Postman, JWT.io, Netlify, OIDC Debugger, and the official Okta Help documentation.\n- After a first failure you can retake in 24 hours. After later failures you wait 14 days. The certification is valid for 2 years.",
+    "routine": "1. 10 minutes: review flashcards and your notes from the last session.\n2. 40 minutes: do the session's task.\n3. 10 minutes: write notes in your own words, add 3–5 flashcards, and log anything that broke in the [debug log](#debug-log).",
+    "conventions": "- \"Study guide: *Name*\" means the link called *Name* in the [study guide](https://certification.okta.com/page/okta-developer-wic-exam-study-guide).\n- If a feature isn't available in your free org, read its reference page, note that it was missing, and move on.\n- Keep API tokens and client secrets in `.env` files. Never commit them, and never share screenshots that show them.\n- Skip tutorials that use the Okta CLI, which Okta [deprecated in 2025](https://developer.okta.com/blog/2020/10/09/okta-spring-security-feature-flags). Create apps in the Admin Console instead.\n- Your org runs Identity Engine. When a docs page has Classic Engine and Identity Engine versions, use Identity Engine."
+  }
+}
