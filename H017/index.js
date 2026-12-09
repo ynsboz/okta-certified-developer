@@ -14,3 +14,11 @@ async function printH017(r) {
 }
 
 await printH017(response);
+
+try {
+  const request = await fetch("https://wrongurl.typicode.com/users");
+  const response = await request.json();
+  await printH017(response);
+} catch (e) {
+  console.log(e);
+}
