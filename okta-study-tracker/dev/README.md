@@ -15,3 +15,5 @@ node dev/test-browser.mjs
 ```
 
 Run these from the `okta-study-tracker` folder. They need Node 22 or later and Google Chrome in `/Applications`, and nothing from npm.
+
+The page doesn't watch the checklist, so rebuild it after every edit. A progress file keeps its own copy of the plan's wording. When you open it in a rebuilt page, the tracker copies in the checklist's current wording: session text, topics, checklist items, and phase intros. Your progress stays as it is. Changing the plan's structure (sessions per week, topic or checklist counts) still fails the build, as before.

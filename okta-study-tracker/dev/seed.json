@@ -532,7 +532,7 @@
       "phaseId": 2,
       "plannedWeek": 10,
       "isDeliverable": false,
-      "body": "Your org. Sign up for an Integrator Free Plan org (you need a business email), activate your admin account, and set up MFA for it. Note your Okta domain, which is your admin URL without `-admin`. Tour the Admin Console, then enroll in the Okta Developer Series."
+      "body": "Your org. Sign up for an Integrator Free Plan org with a work email or an address on your own domain (personal addresses like Gmail are refused), and activate your admin account. The first sign-in makes you set up Okta Verify on your phone. Then add Google Authenticator or a passkey in Security > Authenticators and set it up on your own account as well, so a lost phone or a policy mistake can't lock you out for good. Note your Okta domain, which is your admin URL without `-admin`. Tour the Admin Console, then enroll in the Okta Developer Series."
     },
     {
       "code": "H056",
@@ -640,7 +640,7 @@
       "phaseId": 2,
       "plannedWeek": 12,
       "isDeliverable": false,
-      "body": "Session and sign-in policies. Study guide: *Okta Sign On Policy*. Compare the global session policy with authentication policies (app sign-in policies). Create an authentication policy for one app that requires two factors."
+      "body": "Session and sign-in policies. Study guide: *Okta Sign On Policy*. Compare the global session policy with authentication policies (app sign-in policies). Create an authentication policy for one app that requires two factors. Make these changes on your test app only, and leave the Okta Admin Console app's policy alone: locking your admin out of a free org can't be undone."
     },
     {
       "code": "H068",
@@ -649,7 +649,7 @@
       "phaseId": 2,
       "plannedWeek": 12,
       "isDeliverable": false,
-      "body": "Authenticators and passwords. In Security > Authenticators, choose which authenticators users can enroll and use. Email is usually the easiest to test. Study guide: *Password Policy*. Learn the complexity, lockout, and recovery settings."
+      "body": "Authenticators and passwords. In Security > Authenticators, choose which authenticators users can enroll and use. Email is usually the easiest to test. Keep at least two authenticators enabled, and never deactivate one your admin account signs in with. Study guide: *Password Policy*. Learn the complexity, lockout, and recovery settings."
     },
     {
       "code": "H069",
@@ -730,7 +730,7 @@
       "phaseId": 3,
       "plannedWeek": 13,
       "isDeliverable": false,
-      "body": "Errors and CORS. Study guide: *Okta Error Codes and Descriptions* and *Cross-Origin Resource Sharing (CORS)*. Learn the error object's fields (`errorCode`, `errorSummary`, `errorCauses`) and which Okta endpoints a browser may call."
+      "body": "Errors and CORS. Study guide: *Okta Error Codes and Descriptions* and *Cross-Origin Resource Sharing (CORS)*. Learn the error object's fields (`errorCode`, `errorSummary`, `errorCauses`) and which Okta endpoints a browser may call. Then use the Trusted Origins API (study guide: *Trusted Origins API*) to create an origin with both `CORS` and `REDIRECT` scopes, list your origins, and delete the one you made."
     },
     {
       "code": "H078",
@@ -757,7 +757,7 @@
       "phaseId": 3,
       "plannedWeek": 14,
       "isDeliverable": false,
-      "body": "User lifecycle operations. Activate, deactivate, suspend, unsuspend, unlock, reset the password of, expire the password of, and delete users. Deleting takes two calls: the first deactivates the user and the second deletes them. Note which statuses allow each call."
+      "body": "User lifecycle operations. Activate, deactivate, suspend, unsuspend, unlock, reset the password of, expire the password of, and delete users. Also reset a test user's authenticators, once in the Admin Console and once with `POST /api/v1/users/{id}/lifecycle/reset_factors` (study guide: *Users API - Reset Authenticator*). Deleting takes two calls: the first deactivates the user and the second deletes them. Note which statuses allow each call."
     },
     {
       "code": "H081",
@@ -856,7 +856,7 @@
       "phaseId": 3,
       "plannedWeek": 16,
       "isDeliverable": false,
-      "body": "Authentication API. Study guide: *Authentication transaction model* and *Authentication API*. Learn the `/api/v1/authn` transaction states (`SUCCESS`, `MFA_REQUIRED`, `PASSWORD_EXPIRED`, `LOCKED_OUT`, and others), the `stateToken`, and the `sessionToken`."
+      "body": "Authentication API. Study guide: *Authentication transaction model* and *Authentication API*. Learn the `/api/v1/authn` transaction states (`SUCCESS`, `MFA_REQUIRED`, `PASSWORD_EXPIRED`, `LOCKED_OUT`, and others), the `stateToken`, and the `sessionToken`. In Identity Engine, `/authn` is kept only for backward compatibility: it checks the global session policy but never an app's authentication policy."
     },
     {
       "code": "H092",
@@ -892,7 +892,7 @@
       "phaseId": 3,
       "plannedWeek": 16,
       "isDeliverable": false,
-      "body": "Ways to create a session. Compare the Okta-hosted sign-in page, `/authorize` with a session token, and an app embed link. Study guide: *Suspend User*. Learn what suspending a user does to their sessions."
+      "body": "Ways to create a session. Compare the Okta-hosted sign-in page, `/authorize` with a session token, and an app embed link, and note why Okta doesn't recommend `/authn` session tokens in Identity Engine (see H091). Study guide: *Suspend User*. Learn what suspending a user does to their sessions."
     },
     {
       "code": "H096",
@@ -964,7 +964,7 @@
       "phaseId": 4,
       "plannedWeek": 18,
       "isDeliverable": false,
-      "body": "Run the sample. Clone [okta-express-sample](https://github.com/okta-samples/okta-express-sample), create a Web app integration with the redirect URIs from the sample's README, configure the sample with your issuer, client ID, and client secret, and sign in."
+      "body": "Run the sample. Clone [okta-express-sample](https://github.com/okta-samples/okta-express-sample), create a Web app integration with the redirect URIs from the sample's README, and put your client ID and client secret in `.okta.env`. Set `ORG_URL` to `https://{yourOktaDomain}/oauth2/default`, not your plain Okta domain. The sample builds its discovery URL from `ORG_URL`, and the plain domain points it at the org authorization server, which doesn't have your H064 claim and scope. Then sign in."
     },
     {
       "code": "H104",
@@ -982,7 +982,7 @@
       "phaseId": 4,
       "plannedWeek": 18,
       "isDeliverable": false,
-      "body": "Show claims. Show the ID token's claims on a profile page, including the `groups` claim from H064."
+      "body": "Show claims. The sample's profile page shows data from `/userinfo`, not the ID token. Decode the `idToken` that passport passes to the callback in `app.mjs` (base64url-decode its middle part) and show its claims on the profile page, including the `groups` claim from H064."
     },
     {
       "code": "H106",
@@ -1018,7 +1018,7 @@
       "phaseId": 4,
       "plannedWeek": 19,
       "isDeliverable": false,
-      "body": "Run the API sample. Clone [okta-express-js-api-quickstart](https://github.com/okta-samples/okta-express-js-api-quickstart), point it at your custom authorization server, and call it from Postman with an access token."
+      "body": "Run the API sample. Clone [okta-express-js-api-quickstart](https://github.com/okta-samples/okta-express-js-api-quickstart), set the issuer and audience in `server.js` to match your custom authorization server, and call it from Postman with an access token. It listens on port 3000 like your H103 app, so change its port (for example, to 3001), since the H103 app's callback URL is hardcoded to 3000."
     },
     {
       "code": "H110",
@@ -1027,7 +1027,7 @@
       "phaseId": 4,
       "plannedWeek": 19,
       "isDeliverable": false,
-      "body": "Read the validation code. Find where it checks the signature, issuer, audience, and expiry, and compare it with your H054 checklist."
+      "body": "Read the validation code. The checks run inside `verifyAccessToken` from `@okta/jwt-verifier`, so read that library's code in `node_modules` too. Find where it checks the signature, issuer, audience, and expiry, and compare it with your H054 checklist."
     },
     {
       "code": "H111",
@@ -1045,7 +1045,7 @@
       "phaseId": 4,
       "plannedWeek": 19,
       "isDeliverable": false,
-      "body": "Call the API from your app. Make your H103 app request the API's scope at sign-in, send the access token as a bearer token, and show the API's response."
+      "body": "Call the API from your app. Add the API's scope to the hardcoded `scope` string in your H103 app's `app.mjs`, keep the `accessToken` that passport passes to the callback, send it to the API as a bearer token, and show the API's response."
     },
     {
       "code": "H113",
@@ -1108,7 +1108,7 @@
       "phaseId": 4,
       "plannedWeek": 20,
       "isDeliverable": false,
-      "body": "Sessions and deployment. Create an Okta session for the user (see H093–H095), then sign out. Deploy the page to Netlify, and add the Netlify URL to the app's redirect URIs and to Trusted Origins."
+      "body": "Sessions and deployment. Create an Okta session for the user (see H093–H095). Add two sign-out buttons: app logout with `authClient.tokenManager.clear()`, which keeps the Okta session, and global logout with `authClient.signOut()`, which ends it too (study guide: *Okta Sign-in Widget - authClient* and *Auth SDK for JS*). Deploy the page to Netlify, and add the Netlify URL to the app's sign-in and sign-out redirect URIs and to Trusted Origins."
     },
     {
       "code": "H120",
@@ -1644,14 +1644,14 @@
       "domain": "Design Principles",
       "weight": "18%",
       "topic": "Redirect vs. CORS as a Trusted Origin",
-      "sessionRefs": "H065, H115"
+      "sessionRefs": "H065, H077, H115"
     },
     {
       "part": "Part I",
       "domain": "Design Principles",
       "weight": "18%",
       "topic": "App logout and global (Okta) logout",
-      "sessionRefs": "H107"
+      "sessionRefs": "H107, H119"
     },
     {
       "part": "Part I",
@@ -1734,7 +1734,7 @@
   "checklists": {
     "ready": [
       "I can explain every topic in the topic tracker in a sentence or two.",
-      "I can do each Part II use case without a tutorial in about 20 minutes.",
+      "I can do each Part II use case in about 20 minutes using only the tools the exam allows.",
       "My first Premier Practice attempt went well in both parts.",
       "I've checked the study guide for revisions."
     ],
@@ -1751,8 +1751,8 @@
     ]
   },
   "help": {
-    "examFacts": "Sources: [exam page](https://certification.okta.com/okdev1-okta-developer-certification-exam), [study guide](https://certification.okta.com/page/okta-developer-wic-exam-study-guide), [FAQ](https://certification.okta.com/page/faq).\n- The exam costs $250 and each retake costs $100. It's proctored online through ProctorU and offered in English only.\n- Part I: 45 multiple-choice questions in 60 minutes.\n- Part II: 4 hands-on use cases in 90 minutes, in an org Okta provides. The tasks in a use case build on each other ([how Part II works](https://certification.okta.com/page/learn-more-about-hands-on-items)).\n- The exam lasts 150 minutes with no scheduled break. Time left over from Part I doesn't carry into Part II.\n- Allowed tools: Postman, JWT.io, Netlify, OIDC Debugger, and the official Okta Help documentation.\n- After a first failure you can retake in 24 hours. After later failures you wait 14 days. The certification is valid for 2 years.",
+    "examFacts": "Sources: [exam page](https://certification.okta.com/okdev1-okta-developer-certification-exam), [study guide](https://certification.okta.com/page/okta-developer-wic-exam-study-guide), [FAQ](https://certification.okta.com/page/faq).\n- The exam costs $250 and each retake costs $100. It's proctored online through ProctorU and offered in English only.\n- Part I: 45 multiple-choice questions in 60 minutes. The practice exam asks you to select \"the option or options\" that are correct, so expect some questions with more than one right answer.\n- Part II: 4 hands-on use cases in 90 minutes, in an org Okta provides. The tasks in a use case build on each other ([how Part II works](https://certification.okta.com/page/learn-more-about-hands-on-items)).\n- The exam lasts 150 minutes with no scheduled break. Time left over from Part I doesn't carry into Part II.\n- Allowed tools: Postman, JWT.io, Netlify, OIDC Debugger, and the official Okta Help documentation (help.okta.com). The developer.okta.com API reference isn't on the list, so practice the common API calls without it unless certification@okta.com tells you otherwise.\n- After a first failure you can retake in 24 hours. After later failures you wait 14 days. The certification is valid for 2 years.\n- Okta has launched new \"Performance\" versions of its Administrator and Professional exams. Nothing has changed for this exam yet, but check the exam page at each phase gate.",
     "routine": "1. 10 minutes: review flashcards and your notes from the last session.\n2. 40 minutes: do the session's task.\n3. 10 minutes: write notes in your own words, add 3–5 flashcards, and log anything that broke in the [debug log](#debug-log).",
-    "conventions": "- \"Study guide: *Name*\" means the link called *Name* in the [study guide](https://certification.okta.com/page/okta-developer-wic-exam-study-guide).\n- If a feature isn't available in your free org, read its reference page, note that it was missing, and move on.\n- Keep API tokens and client secrets in `.env` files. Never commit them, and never share screenshots that show them.\n- Skip tutorials that use the Okta CLI, which Okta [deprecated in 2025](https://developer.okta.com/blog/2020/10/09/okta-spring-security-feature-flags). Create apps in the Admin Console instead.\n- Your org runs Identity Engine. When a docs page has Classic Engine and Identity Engine versions, use Identity Engine."
+    "conventions": "- \"Study guide: *Name*\" means the link called *Name* in the [study guide](https://certification.okta.com/page/okta-developer-wic-exam-study-guide).\n- If a feature isn't available in your free org, read its reference page, note that it was missing, and move on.\n- Keep API tokens and client secrets in `.env` files. Never commit them, and never share screenshots that show them.\n- Skip tutorials that use the Okta CLI, which Okta [deprecated in 2025](https://developer.okta.com/blog/2020/10/09/okta-spring-security-feature-flags). Create apps in the Admin Console instead.\n- Your org runs Identity Engine. When a docs page has Classic Engine and Identity Engine versions, use Identity Engine.\n- Before Week 10, get a work email or an address on a domain you own. Okta's free org refuses personal addresses like Gmail.\n- Treat your Okta org as irreplaceable. An email can create only one org, Okta can't recover a free org whose admin loses its MFA, and a free org deactivates after 90 days without a sign-in. Sign in at least once a month, and follow the lockout precautions in H055, H067, and H068."
   }
 }

@@ -74,6 +74,48 @@ test('opening rejects files the tracker did not create', () => {
   assert.throws(() => Core.openDatabase(SQL, new Uint8Array()), /wasn't created/);
 });
 
+test('refreshing the plan text updates the wording and keeps progress', () => {
+  const db = fresh();
+  markDone(db, 'H001', 'H002');
+  Core.moveSession(db, seqOf(db, 'H006'), 2);
+  Core.setReviewDone(db, 1, true, `${START} 19:00`);
+  Core.setTopicRating(db, 1, 3);
+  Core.setChecklistDone(db, Core.getChecklist(db, 'ready')[0].id, true, `${START} 09:00`);
+  const progress = () => Core.getSessions(db).map((s) => [s.code, s.week, s.done_at]);
+  const before = progress();
+  assert.equal(Core.refreshPlanText(db, seed), 0, 'a file made from the same checklist is already current');
+
+  const edited = structuredClone(seed);
+  edited.phases[1].intro = 'A new Phase 1 intro.';
+  edited.sessions[0].body = 'Setup, reworded.';
+  edited.sessions[5].body = 'No longer a deliverable.';
+  edited.sessions[5].isDeliverable = false; // build.mjs derives this from the body
+  edited.topics[0].sessionRefs = 'H091, H092, H095';
+  edited.checklists.ready[0] = 'A reworded first item.';
+  assert.equal(Core.refreshPlanText(db, edited), 5);
+
+  const sessions = Core.getSessions(db);
+  assert.equal(sessions[0].body, 'Setup, reworded.');
+  assert.equal(sessions[5].code, 'H006');
+  assert.equal(sessions[5].body, 'No longer a deliverable.');
+  assert.equal(sessions[5].is_deliverable, 0);
+  assert.deepEqual(progress(), before, 'done dates and weeks are unchanged');
+  assert.equal(Core.getReviews(db).get(1), `${START} 19:00`);
+  const topic = Core.getTopics(db)[0];
+  assert.equal(topic.session_refs, 'H091, H092, H095');
+  assert.equal(topic.rating, 3);
+  const ready = Core.getChecklist(db, 'ready')[0];
+  assert.equal(ready.label, 'A reworded first item.');
+  assert.equal(ready.done_at, `${START} 09:00`);
+  assert.equal(db.exec('SELECT intro FROM phases WHERE id = 1')[0].values[0][0], 'A new Phase 1 intro.');
+  assert.equal(Core.refreshPlanText(db, edited), 0, 'a second refresh has nothing to do');
+
+  const shifted = structuredClone(edited);
+  shifted.topics[0] = { ...shifted.topics[0], domain: 'Some other domain', topic: 'Not this row' };
+  assert.equal(Core.refreshPlanText(db, shifted), 0, 'a topic row from a different domain is left alone');
+  assert.equal(Core.getTopics(db)[0].topic, seed.topics[0].topic);
+});
+
 test('moving a session later brings the rest of its week along', () => {
   const db = fresh();
   const moved = Core.moveSession(db, seqOf(db, 'H016'), 4);

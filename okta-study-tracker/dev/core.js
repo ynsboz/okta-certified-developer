@@ -239,6 +239,49 @@
     }
   }
 
+  // A progress file keeps its own copy of the plan's wording from the day it
+  // was created. After the checklist is edited and the tracker rebuilt, this
+  // copies the current wording into an opened file: phase names and intros,
+  // session text, topic rows, and checklist labels. Rows are matched by phase
+  // id, session code, and topic or checklist position; a topic row is only
+  // updated while its part and domain still match. Nothing that records
+  // progress (done dates, weeks, reviews, ratings, logs) changes. Returns how
+  // many rows changed.
+  function refreshPlanText(db, seed) {
+    return transaction(db, () => {
+      let changed = 0;
+      const update = (sql, params) => {
+        run(db, sql, params);
+        changed += db.getRowsModified();
+      };
+      for (const p of seed.phases) {
+        const intro = p.intro || '';
+        update(`UPDATE phases SET name = ?, range_label = ?, intro = ?
+            WHERE id = ? AND (name <> ? OR range_label <> ? OR intro <> ?)`,
+        [p.name, p.rangeLabel, intro, p.id, p.name, p.rangeLabel, intro]);
+      }
+      for (const s of seed.sessions) {
+        const deliverable = s.isDeliverable ? 1 : 0;
+        update(`UPDATE sessions SET body = ?, is_deliverable = ?
+            WHERE code = ? AND (body <> ? OR is_deliverable <> ?)`,
+        [s.body, deliverable, s.code, s.body, deliverable]);
+      }
+      seed.topics.forEach((t, i) => {
+        update(`UPDATE topics SET weight = ?, topic = ?, session_refs = ?
+            WHERE id = ? AND part = ? AND domain = ?
+              AND (weight <> ? OR topic <> ? OR session_refs <> ?)`,
+        [t.weight, t.topic, t.sessionRefs, i + 1, t.part, t.domain, t.weight, t.topic, t.sessionRefs]);
+      });
+      for (const [list, labels] of Object.entries(seed.checklists)) {
+        labels.forEach((label, i) => {
+          update('UPDATE checklist_items SET label = ? WHERE list = ? AND position = ? AND label <> ?',
+            [label, list, i + 1, label]);
+        });
+      }
+      return changed;
+    });
+  }
+
   // ---------- meta ----------
 
   function getMeta(db, key) {
@@ -683,6 +726,7 @@
     weekRange,
     createDatabase,
     openDatabase,
+    refreshPlanText,
     getMeta,
     getAllMeta,
     setMeta,

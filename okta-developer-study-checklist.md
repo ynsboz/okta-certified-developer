@@ -35,6 +35,8 @@
 - Keep API tokens and client secrets in `.env` files. Never commit them, and never share screenshots that show them.
 - Skip tutorials that use the Okta CLI, which Okta [deprecated in 2025](https://developer.okta.com/blog/2020/10/09/okta-spring-security-feature-flags). Create apps in the Admin Console instead.
 - Your org runs Identity Engine. When a docs page has Classic Engine and Identity Engine versions, use Identity Engine.
+- Before Week 10, get a work email or an address on a domain you own. Okta's free org refuses personal addresses like Gmail.
+- Treat your Okta org as irreplaceable. An email can create only one org, Okta can't recover a free org whose admin loses its MFA, and a free org deactivates after 90 days without a sign-in. Sign in at least once a month, and follow the lockout precautions in H055, H067, and H068.
 
 ## Pace log
 
@@ -71,11 +73,12 @@
 Sources: [exam page](https://certification.okta.com/okdev1-okta-developer-certification-exam), [study guide](https://certification.okta.com/page/okta-developer-wic-exam-study-guide), [FAQ](https://certification.okta.com/page/faq).
 
 - The exam costs $250 and each retake costs $100. It's proctored online through ProctorU and offered in English only.
-- Part I: 45 multiple-choice questions in 60 minutes.
+- Part I: 45 multiple-choice questions in 60 minutes. The practice exam asks you to select "the option or options" that are correct, so expect some questions with more than one right answer.
 - Part II: 4 hands-on use cases in 90 minutes, in an org Okta provides. The tasks in a use case build on each other ([how Part II works](https://certification.okta.com/page/learn-more-about-hands-on-items)).
 - The exam lasts 150 minutes with no scheduled break. Time left over from Part I doesn't carry into Part II.
-- Allowed tools: Postman, JWT.io, Netlify, OIDC Debugger, and the official Okta Help documentation.
+- Allowed tools: Postman, JWT.io, Netlify, OIDC Debugger, and the official Okta Help documentation (help.okta.com). The developer.okta.com API reference isn't on the list, so practice the common API calls without it unless certification@okta.com tells you otherwise.
 - After a first failure you can retake in 24 hours. After later failures you wait 14 days. The certification is valid for 2 years.
+- Okta has launched new "Performance" versions of its Administrator and Professional exams. Nothing has changed for this exam yet, but check the exam page at each phase gate.
 
 ---
 
@@ -198,7 +201,7 @@ Resources: [Okta Integrator Free Plan](https://developer.okta.com/docs/reference
 
 - [ ] Weekly review hour
 
-- [ ] **H055** Your org. Sign up for an Integrator Free Plan org (you need a business email), activate your admin account, and set up MFA for it. Note your Okta domain, which is your admin URL without `-admin`. Tour the Admin Console, then enroll in the Okta Developer Series.
+- [ ] **H055** Your org. Sign up for an Integrator Free Plan org with a work email or an address on your own domain (personal addresses like Gmail are refused), and activate your admin account. The first sign-in makes you set up Okta Verify on your phone. Then add Google Authenticator or a passkey in Security > Authenticators and set it up on your own account as well, so a lost phone or a policy mistake can't lock you out for good. Note your Okta domain, which is your admin URL without `-admin`. Tour the Admin Console, then enroll in the Okta Developer Series.
 - [ ] **H056** Users. In Directory > People, create users with different activation and password options and watch their statuses change. Suspend, unsuspend, reset the password of, and deactivate a user. You can only have 10 active users, so delete test users once you're done with them.
 - [ ] **H057** User statuses. Study guide: *User Status* and *Understanding User Status Values*. Draw a diagram of the statuses (STAGED, PROVISIONED, ACTIVE, RECOVERY, LOCKED_OUT, PASSWORD_EXPIRED, SUSPENDED, DEPROVISIONED) and the actions that move a user between them.
 - [ ] **H058** Groups and group rules. Create two groups and add members by hand. Create a group rule based on an attribute (for example, department) and check that a new user lands in the right group.
@@ -220,8 +223,8 @@ Resources: [Okta Integrator Free Plan](https://developer.okta.com/docs/reference
 
 - [ ] Weekly review hour
 
-- [ ] **H067** Session and sign-in policies. Study guide: *Okta Sign On Policy*. Compare the global session policy with authentication policies (app sign-in policies). Create an authentication policy for one app that requires two factors.
-- [ ] **H068** Authenticators and passwords. In Security > Authenticators, choose which authenticators users can enroll and use. Email is usually the easiest to test. Study guide: *Password Policy*. Learn the complexity, lockout, and recovery settings.
+- [ ] **H067** Session and sign-in policies. Study guide: *Okta Sign On Policy*. Compare the global session policy with authentication policies (app sign-in policies). Create an authentication policy for one app that requires two factors. Make these changes on your test app only, and leave the Okta Admin Console app's policy alone: locking your admin out of a free org can't be undone.
+- [ ] **H068** Authenticators and passwords. In Security > Authenticators, choose which authenticators users can enroll and use. Email is usually the easiest to test. Keep at least two authenticators enabled, and never deactivate one your admin account signs in with. Study guide: *Password Policy*. Learn the complexity, lockout, and recovery settings.
 - [ ] **H069** Self-service registration. Set up a profile enrollment policy that lets users sign up for your app, then register a test user. Okta Learning: Implement B2C Self-Service Registration with Okta.
 - [ ] **H070** External identity providers. Study guide: *External Identity Providers* and *Account Linking and Just-in-Time Provisioning*. Learn routing rules, account linking, and JIT provisioning. Optional: set up Google as an identity provider.
 - [ ] **H071** Sign-in options. Study guide: *Okta Sign-In Widget* and *Application Types*. Write the pros and cons of the Okta-hosted sign-in page, the embedded Sign-In Widget, and a fully custom sign-in page.
@@ -241,7 +244,7 @@ Resources: [Okta Postman collections](https://www.postman.com/okta-eng/okta-publ
 - [ ] **H074** Verbs, headers, and media types. Study guide: *Media Types*. Learn which verb Okta uses for each kind of operation (for users, `POST` updates part of a profile and `PUT` replaces all of it). Learn the required headers (`Accept`, `Content-Type`) and how `User-Agent` and `X-Forwarded-For` identify where a request came from.
 - [ ] **H075** Pagination and search. Study guide: *Pagination* and *Users API - List Users*. Use `limit`, `after`, and the `Link` header, plus the `q`, `filter`, and `search` parameters.
 - [ ] **H076** Rate limits. Study guide: *Rate Limits*, plus its link on rate limit headers. Learn the `X-Rate-Limit-Limit`, `X-Rate-Limit-Remaining`, and `X-Rate-Limit-Reset` headers and the 429 response. Free orgs have lower limits.
-- [ ] **H077** Errors and CORS. Study guide: *Okta Error Codes and Descriptions* and *Cross-Origin Resource Sharing (CORS)*. Learn the error object's fields (`errorCode`, `errorSummary`, `errorCauses`) and which Okta endpoints a browser may call.
+- [ ] **H077** Errors and CORS. Study guide: *Okta Error Codes and Descriptions* and *Cross-Origin Resource Sharing (CORS)*. Learn the error object's fields (`errorCode`, `errorSummary`, `errorCauses`) and which Okta endpoints a browser may call. Then use the Trusted Origins API (study guide: *Trusted Origins API*) to create an origin with both `CORS` and `REDIRECT` scopes, list your origins, and delete the one you made.
 - [ ] **H078** **Deliverable.** In Postman, page through users two at a time, cause a 400 error (bad body) and a 404 error (bad ID), read both error bodies, and record the rate limit headers from one response.
 
 ### Week 14
@@ -249,7 +252,7 @@ Resources: [Okta Postman collections](https://www.postman.com/okta-eng/okta-publ
 - [ ] Weekly review hour
 
 - [ ] **H079** Create users. Study guide: *Users API - Request Parameters* and *Users API - Create User in Group*. Create a user with a password, one without credentials, one with `activate=false`, and one directly in a group.
-- [ ] **H080** User lifecycle operations. Activate, deactivate, suspend, unsuspend, unlock, reset the password of, expire the password of, and delete users. Deleting takes two calls: the first deactivates the user and the second deletes them. Note which statuses allow each call.
+- [ ] **H080** User lifecycle operations. Activate, deactivate, suspend, unsuspend, unlock, reset the password of, expire the password of, and delete users. Also reset a test user's authenticators, once in the Admin Console and once with `POST /api/v1/users/{id}/lifecycle/reset_factors` (study guide: *Users API - Reset Authenticator*). Deleting takes two calls: the first deactivates the user and the second deletes them. Note which statuses allow each call.
 - [ ] **H081** Groups API. Study guide: *Add Group*, *Group Operations*, *Create Group Rule*. Create and update groups, list and change their members, and create and activate a group rule. Okta Learning: Explore the Okta Data Model via the Okta Core API.
 - [ ] **H082** Apps API. Study guide: *Apps API* and *Apps API - List groups assigned to application*. List apps, assign a user and a group to an app, and list the groups assigned to it.
 - [ ] **H083** Profiles and sourcing. Study guide: *User Properties* and *Provider Object*. Update profile attributes, including your custom one, and learn how profile sourcing changes what you can edit.
@@ -270,11 +273,11 @@ Resources: [Okta Postman collections](https://www.postman.com/okta-eng/okta-publ
 
 - [ ] Weekly review hour
 
-- [ ] **H091** Authentication API. Study guide: *Authentication transaction model* and *Authentication API*. Learn the `/api/v1/authn` transaction states (`SUCCESS`, `MFA_REQUIRED`, `PASSWORD_EXPIRED`, `LOCKED_OUT`, and others), the `stateToken`, and the `sessionToken`.
+- [ ] **H091** Authentication API. Study guide: *Authentication transaction model* and *Authentication API*. Learn the `/api/v1/authn` transaction states (`SUCCESS`, `MFA_REQUIRED`, `PASSWORD_EXPIRED`, `LOCKED_OUT`, and others), the `stateToken`, and the `sessionToken`. In Identity Engine, `/authn` is kept only for backward compatibility: it checks the global session policy but never an app's authentication policy.
 - [ ] **H092** Try `/authn`. In Postman, call `/api/v1/authn` for a test user and get a `sessionToken`. Try a wrong password and read the response.
 - [ ] **H093** Session token to browser session. Study guide: *Session Token* and *Retrieving a session cookie by visiting an application embed link*. Use the session token in an `/authorize` request and confirm in DevTools that Okta set a session cookie.
 - [ ] **H094** Sessions API. Study guide: *Get Current Session* and *Clear User Sessions*. While signed in, open `https://{yourOktaDomain}/api/v1/sessions/me` in the browser. Close a session, then clear all of a user's sessions through the API.
-- [ ] **H095** Ways to create a session. Compare the Okta-hosted sign-in page, `/authorize` with a session token, and an app embed link. Study guide: *Suspend User*. Learn what suspending a user does to their sessions.
+- [ ] **H095** Ways to create a session. Compare the Okta-hosted sign-in page, `/authorize` with a session token, and an app embed link, and note why Okta doesn't recommend `/authn` session tokens in Identity Engine (see H091). Study guide: *Suspend User*. Learn what suspending a user does to their sessions.
 - [ ] **H096** **Deliverable.** Sign in through `/authn`, turn the session token into a browser session, and confirm the session exists. Then clear the user's sessions through the API and confirm the browser is signed out.
 
 ### Week 17
@@ -298,9 +301,9 @@ H103–H108 cover federating an app (33% of Part II), H109–H114 securing an AP
 
 - [ ] Weekly review hour
 
-- [ ] **H103** Run the sample. Clone [okta-express-sample](https://github.com/okta-samples/okta-express-sample), create a Web app integration with the redirect URIs from the sample's README, configure the sample with your issuer, client ID, and client secret, and sign in.
+- [ ] **H103** Run the sample. Clone [okta-express-sample](https://github.com/okta-samples/okta-express-sample), create a Web app integration with the redirect URIs from the sample's README, and put your client ID and client secret in `.okta.env`. Set `ORG_URL` to `https://{yourOktaDomain}/oauth2/default`, not your plain Okta domain. The sample builds its discovery URL from `ORG_URL`, and the plain domain points it at the org authorization server, which doesn't have your H064 claim and scope. Then sign in.
 - [ ] **H104** Read the sample. Find where it starts the redirect, handles the callback, and stores the user's session. Map each step to your H048 drawing.
-- [ ] **H105** Show claims. Show the ID token's claims on a profile page, including the `groups` claim from H064.
+- [ ] **H105** Show claims. The sample's profile page shows data from `/userinfo`, not the ID token. Decode the `idToken` that passport passes to the callback in `app.mjs` (base64url-decode its middle part) and show its claims on the profile page, including the `groups` claim from H064.
 - [ ] **H106** Custom claim. Study guide: *Create Claims* (under Part II). Add a claim from your custom user attribute and show it on the profile page.
 - [ ] **H107** Logout. Study guide: *Sign users out of your app*. Implement app logout, which ends the local session, and Okta logout, which calls `/logout` with `id_token_hint` and `post_logout_redirect_uri`. Test both. Okta Learning: Sign In Your Users and Secure Sessions with Okta.
 - [ ] **H108** **Deliverable.** A profile page that shows the claims, including your custom one, and a logout after which signing in asks for credentials again.
@@ -309,10 +312,10 @@ H103–H108 cover federating an app (33% of Part II), H109–H114 securing an AP
 
 - [ ] Weekly review hour
 
-- [ ] **H109** Run the API sample. Clone [okta-express-js-api-quickstart](https://github.com/okta-samples/okta-express-js-api-quickstart), point it at your custom authorization server, and call it from Postman with an access token.
-- [ ] **H110** Read the validation code. Find where it checks the signature, issuer, audience, and expiry, and compare it with your H054 checklist.
+- [ ] **H109** Run the API sample. Clone [okta-express-js-api-quickstart](https://github.com/okta-samples/okta-express-js-api-quickstart), set the issuer and audience in `server.js` to match your custom authorization server, and call it from Postman with an access token. It listens on port 3000 like your H103 app, so change its port (for example, to 3001), since the H103 app's callback URL is hardcoded to 3000.
+- [ ] **H110** Read the validation code. The checks run inside `verifyAccessToken` from `@okta/jwt-verifier`, so read that library's code in `node_modules` too. Find where it checks the signature, issuer, audience, and expiry, and compare it with your H054 checklist.
 - [ ] **H111** Scope checks. Require a scope on each route. Return 401 when the token is missing or invalid, and 403 when the token lacks the scope.
-- [ ] **H112** Call the API from your app. Make your H103 app request the API's scope at sign-in, send the access token as a bearer token, and show the API's response.
+- [ ] **H112** Call the API from your app. Add the API's scope to the hardcoded `scope` string in your H103 app's `app.mjs`, keep the `accessToken` that passport passes to the callback, send it to the API as a bearer token, and show the API's response.
 - [ ] **H113** Machine-to-machine caller. Write a Node script that gets a client credentials token (as in H100) and calls the API. Okta Learning: Secure APIs with Okta API Access Management (paid, optional).
 - [ ] **H114** **Deliverable.** The API returns 200 when the token has the right scope, 401 when there's no token, and 403 when the scope is missing. Both your web app and your script can call it.
 
@@ -324,7 +327,7 @@ H103–H108 cover federating an app (33% of Part II), H109–H114 securing an AP
 - [ ] **H116** First widget page. Build the guide's one-page sample, loading the widget from the CDN and configuring your issuer, client ID, redirect URI, and scopes. Sign in and show the user's email.
 - [ ] **H117** Customize. Study guide: *Okta Sign-In Widget Guide* and *Github - Okta Sign-In Widget*. Change the logo, colors, and text, and turn the registration and password reset links on and off. Okta Learning: Brand Your Okta Customer Identity Experience.
 - [ ] **H118** Enforce MFA. Give the app an authentication policy that requires two factors. Sign in through the widget and enroll a new authenticator when it asks.
-- [ ] **H119** Sessions and deployment. Create an Okta session for the user (see H093–H095), then sign out. Deploy the page to Netlify, and add the Netlify URL to the app's redirect URIs and to Trusted Origins.
+- [ ] **H119** Sessions and deployment. Create an Okta session for the user (see H093–H095). Add two sign-out buttons: app logout with `authClient.tokenManager.clear()`, which keeps the Okta session, and global logout with `authClient.signOut()`, which ends it too (study guide: *Okta Sign-in Widget - authClient* and *Auth SDK for JS*). Deploy the page to Netlify, and add the Netlify URL to the app's sign-in and sign-out redirect URIs and to Trusted Origins.
 - [ ] **H120** **Deliverable.** A Netlify page where the widget signs a user in, asks for MFA, and shows the user's email.
 
 ### Week 21
@@ -395,7 +398,7 @@ Paste sessions here if you run past Week 25. Copy this section for each extra we
 ## Ready to book?
 
 - [ ] I can explain every topic in the topic tracker in a sentence or two.
-- [ ] I can do each Part II use case without a tutorial in about 20 minutes.
+- [ ] I can do each Part II use case in about 20 minutes using only the tools the exam allows.
 - [ ] My first Premier Practice attempt went well in both parts.
 - [ ] I've checked the study guide for revisions.
 
@@ -486,8 +489,8 @@ The topics below are paraphrased from the [study guide](https://certification.ok
 | Media types | H074 | |
 | CORS | H028, H077 | |
 | Rate limiting | H076 | |
-| Redirect vs. CORS as a Trusted Origin | H065, H115 | |
-| App logout and global (Okta) logout | H107 | |
+| Redirect vs. CORS as a Trusted Origin | H065, H077, H115 | |
+| App logout and global (Okta) logout | H107, H119 | |
 
 **Okta Hooks (9%)**
 

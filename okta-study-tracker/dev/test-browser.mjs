@@ -275,7 +275,49 @@ try {
   await screenshot('5-dark');
   await send('Emulation.setEmulatedMedia', { features: [] });
 
-  // 12. Opening something that isn't a tracker file shows a clear error.
+  // 12. A file saved with an older checklist's wording gets the current
+  //     wording when it's opened, and keeps its progress.
+  step('refresh the wording in a file from an older checklist');
+  await evaluate(`(async () => {
+    const base64 = document.getElementById('sqljs-wasm').textContent.trim();
+    const SQL = await initSqlJs({ wasmBinary: Uint8Array.from(atob(base64), (c) => c.charCodeAt(0)) });
+    const db = new SQL.Database(window.__fakeFile.bytes);
+    db.run("UPDATE sessions SET body = 'Old wording.' WHERE code = 'H001'");
+    db.run("UPDATE topics SET session_refs = 'H999' WHERE id = 1");
+    const out = db.export();
+    let s = '';
+    for (let i = 0; i < out.length; i += 0x8000) s += String.fromCharCode.apply(null, out.subarray(i, i + 0x8000));
+    localStorage.setItem('__fake_progress_file', btoa(s));
+    return true;
+  })()`);
+  await click('#switch-file');
+  await waitFor('!document.getElementById("start").hidden');
+  await click('#start-open');
+  await waitFor('document.getElementById("toast").textContent.startsWith("Updated the wording")');
+  assert.equal(await evaluate('document.getElementById("toast").textContent'),
+    'Updated the wording of 2 plan items to match the latest checklist. Your progress is unchanged.');
+  await waitSaved();
+  await click('#expand-all');
+  const h001Text = await evaluate('document.querySelector("#session-1 .session-body").textContent');
+  assert.ok(h001Text.startsWith('Setup.') && !h001Text.includes('Old wording.'), `H001 shows: ${h001Text}`);
+  assert.equal(await evaluate('document.getElementById("summary-hours").textContent'), '3 of 150 hours done');
+  const refreshed = await evaluate(`(async () => {
+    const base64 = document.getElementById('sqljs-wasm').textContent.trim();
+    const SQL = await initSqlJs({ wasmBinary: Uint8Array.from(atob(base64), (c) => c.charCodeAt(0)) });
+    const db = new SQL.Database(window.__fakeFile.bytes);
+    const value = (sql) => { const r = db.exec(sql); return r.length ? r[0].values[0][0] : null; };
+    const seed = JSON.parse(document.getElementById('seed-data').textContent);
+    return {
+      bodyMatches: value("SELECT body FROM sessions WHERE code = 'H001'") === seed.sessions[0].body,
+      refsMatch: value('SELECT session_refs FROM topics WHERE id = 1') === seed.topics[0].sessionRefs,
+      done: db.exec("SELECT code FROM sessions WHERE done_at IS NOT NULL ORDER BY seq")[0].values.map((r) => r[0]),
+      rating1: value('SELECT rating FROM topics WHERE id = 1'),
+      weekH004: value("SELECT week FROM sessions WHERE code = 'H004'"),
+    };
+  })()`);
+  assert.deepEqual(refreshed, { bodyMatches: true, refsMatch: true, done: ['H001', 'H002', 'H003'], rating1: 2, weekH004: 4 });
+
+  // 13. Opening something that isn't a tracker file shows a clear error.
   step('reject a file that is not a tracker database');
   await evaluate(`localStorage.setItem('__fake_progress_file', btoa('not a database at all, just text'))`);
   await click('#switch-file');

@@ -237,15 +237,27 @@
       showStartError(err instanceof Core.TrackerError ? err.message : `Couldn't read ${handle.name}: ${err.message}`);
       return;
     }
-    await connect(handle, db, { isNew: false });
+    // A file made from an older checklist gets the current wording; its
+    // progress stays as it is.
+    let refreshed = 0;
+    try {
+      refreshed = Core.refreshPlanText(db, seed);
+    } catch (err) {
+      console.warn("Couldn't update the plan wording in this file:", err);
+    }
+    await connect(handle, db, { isNew: false, unsaved: refreshed > 0 });
     await checkWritePermission();
+    if (refreshed) {
+      toast(`Updated the wording of ${refreshed} plan ${refreshed === 1 ? 'item' : 'items'} to match the latest checklist. Your progress is unchanged.`);
+      await saveNow();
+    }
   }
 
-  async function connect(handle, db, { isNew }) {
+  async function connect(handle, db, { isNew, unsaved = false }) {
     if (state.db) state.db.close();
     state.db = db;
     state.handle = handle;
-    state.changeId = isNew ? 1 : 0;
+    state.changeId = isNew || unsaved ? 1 : 0;
     state.savedId = 0;
     state.weekOpen = new Map();
     buildHourIndex();
@@ -256,7 +268,7 @@
     await rememberHandle(handle);
     show('app');
     selectTab('plan');
-    setSaveStatus(isNew ? 'pending' : 'opened');
+    setSaveStatus(isNew || unsaved ? 'pending' : 'opened');
     render();
   }
 
