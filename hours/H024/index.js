@@ -13,7 +13,8 @@ const data = [
   { id: 5, name: "Morpheus" },
 ];
 
-const corsOptions = { origin: "http://localhost:5000" };
+// const corsOptions = { origin: "http://localhost:5000" };
+const corsOptions = { origin: "https://roaring-banoffee-0cbe4c.netlify.app" };
 
 // Adds headers: Access-Control-Allow-Origin: *
 // app.use(cors());
